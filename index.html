@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Офис — 2D Басқару (Aero)</title>
+  <style>
+    :root {
+      --bg-top: #dff4ff;
+      --bg-mid: #cfeff7;
+      --bg-bot: #e6f7ef;
+      --glass: rgba(255, 255, 255, 0.66);
+      --glass-strong: rgba(255, 255, 255, 0.84);
+      --border: rgba(255, 255, 255, 0.85);
+      --line: rgba(14, 116, 144, 0.16);
+      --ink: #0f2942;
+      --muted: #47687d;
+      --aqua: #0ea5e9;
+      --mint: #10b981;
+      --iris: #38bdf8;
+      --shadow: 0 18px 42px rgba(14, 116, 144, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(56, 189, 248, 0.42), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(52, 211, 153, 0.34), transparent 38%),
+        radial-gradient(circle at 55% 92%, rgba(125, 211, 252, 0.38), transparent 44%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -12% -8% auto -8%;
+      height: 46vh;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.78), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .sidebar {
+      width: 272px;
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(150%);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+      box-shadow: 8px 0 30px rgba(14, 116, 144, 0.07);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 8px 10px 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .orb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #38bdf8 48%, #0284c7 100%);
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.65);
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.35);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: var(--glass-strong);
+      border-color: var(--border);
+      color: var(--ink);
+      transform: translateX(3px);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.2));
+      border-color: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .main { flex: 1; padding: 28px; max-width: 1180px; position: relative; z-index: 1; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .topbar h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: #0b3554; }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.12);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat .v { font-size: 22px; font-weight: 800; margin-top: 6px; color: #0c4a6e; }
+    .content { display: none; animation: aeroFade 0.24s ease; }
+    .content.active { display: block; }
+    @keyframes aeroFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.18s ease;
+    }
+    .row > input { flex: 1 1 240px; }
+    input:focus, textarea:focus {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: var(--aqua);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .btn {
+      padding: 11px 17px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.78));
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(14, 116, 144, 0.12), inset 0 1px 0 #fff;
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(14, 116, 144, 0.2); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #fff;
+    }
+    .btn-ok {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #fff;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.56);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .chip.active {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
+    }
+    .output-box {
+      white-space: pre-wrap;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 215px;
+      line-height: 1.62;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .office-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      padding: 20px;
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+        rgba(255, 255, 255, 0.45);
+      background-size: 26px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .desk {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(14, 116, 144, 0.1);
+    }
+    .desk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .live { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 12px 18px;
+      border-radius: 14px;
+      box-shadow: 0 16px 34px rgba(14, 116, 144, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 840px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head><body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="orb"></span>
+      <span>AI Офис — 2D Басқару</span>
+    </div>
+    <button class="nav-btn active" onclick="uiSound('nav'); switchTab('dashboard', this)">Басты панель</button>
+    <button class="nav-btn" onclick="uiSound('nav'); switchTab('office2d', this)">2D ИИ офисі</button>
+    <button class="nav-btn" onclick="uiSound('nav'); switchTab('tasks', this)">AI тапсырмалар</button>
+    <button class="nav-btn" onclick="uiSound('nav'); switchTab('agents', this)">Агенттер (3)</button>
+    <div class="sidebar-foot">
+      Aero Glass UI • <strong>TNR 12pt</strong><br/>
+      Пікір блогы: мүлде жоқ
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1>AI Офис — 2D Басқару</h1>
+      <div class="top-actions">
+        <button id="sound-btn" class="btn" onclick="toggleSound()">🔊 Дыбыс: Қосулы</button>
+        <span class="pill">Aero • .DOC 12pt</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Дайындалған құжат</div><div class="v" id="stat-count">0</div></div>
+      <div class="stat"><div class="k">Шрифт стандарты</div><div class="v">TNR 12pt</div></div>
+      <div class="stat"><div class="k">Белсенді режим</div><div class="v" id="stat-mode">ҚМЖ</div></div>
+    </div>
+
+    <section id="tab-dashboard" class="content active">
+      <div class="card">
+        <div class="chips" id="type-chips">
+          <button type="button" class="chip active" data-type="ҚМЖ">ҚМЖ</button>
+          <button type="button" class="chip" data-type="Презентация">Презентация</button>
+          <button type="button" class="chip" data-type="Ойын">Ойын</button>
+        </div>
+
+        <div class="row">
+          <input id="title-input" placeholder="Пәні / Тақырыбы (мысалы: Математика, 10-сынып)" />
+          <input id="worker-input" value="Виктор" placeholder="Орындаушы" />
+        </div>
+
+        <textarea id="prompt-input" placeholder="Тапсырма сипаттамасын жазыңыз немесе дайын ҚМЖ мәтінін қойыңыз..."></textarea>
+
+        <div class="row" style="margin-top:14px;margin-bottom:0;">
+          <button class="btn btn-primary" onclick="uiSound('generate'); generateResult()">Құрастыру</button>
+          <button id="export-btn" class="btn btn-ok" onclick="uiSound('export'); exportCurrentResult()" disabled>Құжатты жүктеу (.doc)</button>
+          <button class="btn" onclick="uiSound('copy'); copyResult()">Көшіру</button>
+          <button class="btn" onclick="uiSound('clear'); clearWorkspace()">Тазарту</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="result-box" class="output-box">Орындалған материал осында көрінеді.</div>
+      </div>
+    </section>
+
+    <section id="tab-office2d" class="content">
+      <div class="card">
+        <h2 style="margin-bottom:12px;">2D ИИ офисі</h2>
+        <div class="office-map">
+          <div class="desk">
+            <div class="desk-top"><strong>Диар</strong><span class="live"></span></div>
+            <div class="muted">Жоба жетекшісі • Бақылау</div>
+          </div>
+          <div class="desk">
+            <div class="desk-top"><strong>Виктор</strong><span class="live"></span></div>
+            <div class="muted">ҚМЖ • Times New Roman 12pt</div>
+          </div>
+          <div class="desk">
+            <div class="desk-top"><strong>Медиа</strong><span class="live"></span></div>
+            <div class="muted">Презентация • Интерактив ойын</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tasks" class="content">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2>Тапсырмалар тарихы</h2>
+          <button class="btn" onclick="uiSound('clear'); clearHistory()">Тарихты өшіру</button>
+        </div>
+        <div id="history-list" class="muted">Әзірге тапсырма жоқ.</div>
+      </div>
+    </section>
+
+    <section id="tab-agents" class="content">
+      <div class="card">
+        <h2>Агенттер</h2>
+        <p class="muted" style="margin-top:8px;">Құжат экспорты кезінде ешқандай қосымша пікір блогы қосылмайды.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div><script>
+    const STORAGE_KEY = "ai_office_aero_history_v1";
+    let soundEnabled = true;
+    let audioCtx = null;
+    let selectedType = "ҚМЖ";
+    let lastResult = null;
+    let historyItems = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = "sine", delay = 0, gainPeak = 0.08, slideTo = null) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, start + duration);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function uiSound(kind) {
+      if (kind === "nav") {
+        playTone(440, 0.16, "sine", 0, 0.06, 554);
+      } else if (kind === "chip") {
+        playTone(587, 0.11, "triangle", 0, 0.055, 784);
+      } else if (kind === "generate") {
+        playTone(523.25, 0.14, "sine", 0, 0.07);
+        playTone(659.25, 0.16, "sine", 0.07, 0.07);
+        playTone(783.99, 0.24, "triangle", 0.14, 0.065);
+      } else if (kind === "export") {
+        playTone(659.25, 0.15, "sine", 0, 0.07);
+        playTone(987.77, 0.28, "sine", 0.09, 0.075);
+      } else if (kind === "copy") {
+        playTone(880, 0.09, "sine", 0, 0.05, 1046);
+      } else if (kind === "clear") {
+        playTone(420, 0.14, "sine", 0, 0.055, 260);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("sound-btn");
+      btn.textContent = soundEnabled ? "🔊 Дыбыс: Қосулы" : "🔇 Дыбыс: Өшірулі";
+      if (soundEnabled) playTone(660, 0.14, "sine", 0, 0.07, 880);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    document.querySelectorAll("#type-chips .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        uiSound("chip");
+        document.querySelectorAll("#type-chips .chip").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        selectedType = btn.dataset.type;
+        document.getElementById("stat-mode").textContent = selectedType;
+        updateExportButtonLabel();
+      });
+    });
+
+    function updateExportButtonLabel() {
+      const exportBtn = document.getElementById("export-btn");
+      if (selectedType === "Презентация") exportBtn.textContent = "Дизайнды жүктеу (.html)";
+      else if (selectedType === "Ойын") exportBtn.textContent = "Ойынды жүктеу (.html)";
+      else exportBtn.textContent = "Құжатты жүктеу (.doc)";
+    }
+    updateExportButtonLabel();
+
+    function switchTab(tabName, el) {
+      document.querySelectorAll(".content").forEach((s) => s.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function stripForbiddenReview(text = "") {
+      return String(text)
+        .split(/Абдуллахтың тексеру пікірі|Тексеруші Абдуллахтың|Тексерушінің қорытындысы/i)[0]
+        .replace(/\r\n/g, "\n")
+        .trim();
+    }
+
+    async function generateResult() {
+      const title = document.getElementById("title-input").value.trim() || "ҚМЖ";
+      const worker = document.getElementById("worker-input").value.trim() || "Виктор";
+      const prompt = document.getElementById("prompt-input").value.trim();
+      const box = document.getElementById("result-box");
+
+      box.textContent = "Дайындалуда...";
+      let bodyText = prompt;
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: selectedType,
+            title,
+            prompt: `${title}. ${prompt}. Тек негізгі мәтінді жаз, қосымша тексеру пікірін қоспа.`
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.reply) bodyText = data.reply;
+        }
+      } catch (_) {}
+
+      const cleanBody = stripForbiddenReview(bodyText) || `${title}\n\nСабақтың мақсаты мен барысы осында жазылады.`;
+
+      lastResult = {
+        id: Date.now(),
+        type: selectedType,
+        title,
+        worker,
+        body: cleanBody,
+        date: new Date().toLocaleString("kk-KZ")
+      };
+
+      box.textContent = cleanBody;
+      document.getElementById("export-btn").disabled = false;
+
+      historyItems.unshift(lastResult);
+      historyItems = historyItems.slice(0, 30);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(historyItems));
+      renderHistory();
+      showToast("Материал дайын");
+    }
+
+    function renderHistory() {
+      document.getElementById("stat-count").textContent = String(historyItems.length);
+      const el = document.getElementById("history-list");
+      if (!historyItems.length) {
+        el.textContent = "Әзірге тапсырма жоқ.";
+        return;
+      }
+      el.innerHTML = historyItems
+        .map((item) => `<div style="padding:10px 0;border-bottom:1px solid var(--line);"><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.type)} <span class="muted">(${escapeHtml(item.date)})</span></div>`)
+        .join("");
+    }
+    renderHistory();
+
+    function clearHistory() {
+      historyItems = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderHistory();
+      showToast("Тарих тазартылды");
+    }
+
+    function clearWorkspace() {
+      document.getElementById("title-input").value = "";
+      document.getElementById("prompt-input").value = "";
+      document.getElementById("result-box").textContent = "Орындалған материал осында көрінеді.";
+      lastResult = null;
+      document.getElementById("export-btn").disabled = true;
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCurrentResult() {
+      if (!lastResult) return;
+      const slug = (lastResult.title || "material")
+        .replace(/[^\wа-яА-ЯёЁәіңғүұқөһ\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "_") || "material";
+
+      if (lastResult.type === "Ойын" || lastResult.type === "Презентация") {
+        const html = `<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><title>${escapeHtml(lastResult.title)}</title></head><body style="font-family:'Times New Roman',Times,serif;font-size:12pt;padding:24px;"><h2>${escapeHtml(lastResult.title)}</h2><pre style="white-space:pre-wrap;font-family:'Times New Roman',Times,serif;font-size:12pt;">${escapeHtml(stripForbiddenReview(lastResult.body))}</pre></body></html>`;
+        downloadBlob(new Blob(["\ufeff", html], { type: "text/html;charset=utf-8" }), `${slug}.html`);
+        showToast("HTML файлы жүктелді");
+        return;
+      }
+
+      const cleanBody = stripForbiddenReview(lastResult.body);
+      const paragraphs = cleanBody
+        .split("\n")
+        .map((line) => {
+          const t = line.trim();
+          if (!t) {
+            return `<p style="margin:0 0 6pt 0;font-family:'Times New Roman',Times,serif;font-size:12pt;mso-ascii-font-family:'Times New Roman';mso-hansi-font-family:'Times New Roman';"><font face="Times New Roman" size="3">&nbsp;</font></p>`;
+          }
+          return `<p style="margin:0 0 6pt 0;line-height:1.35;text-align:justify;font-family:'Times New Roman',Times,serif;font-size:12pt;color:#000000;mso-ascii-font-family:'Times New Roman';mso-hansi-font-family:'Times New Roman';mso-bidi-font-family:'Times New Roman';"><font face="Times New Roman" size="3" color="#000000">${escapeHtml(t)}</font></p>`;
+        })
+        .join("");
+
+      const docHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8">
+  <title>${escapeHtml(lastResult.title)}</title>
+  <style>
+    @page WordSection1 { size: 210mm 297mm; margin: 20mm 20mm 20mm 20mm; }
+    div.WordSection1 { page: WordSection1; }
+    body, p, div, span, td, th, li, h1, h2, h3, pre {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 12pt !important;
+      color: #000000 !important;
+      mso-ascii-font-family: "Times New Roman" !important;
+      mso-hansi-font-family: "Times New Roman" !important;
+      mso-bidi-font-family: "Times New Roman" !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="WordSection1">
+    <p style="margin:0 0 6pt 0;font-family:'Times New Roman',Times,serif;font-size:12pt;"><font face="Times New Roman" size="3" color="#000000"><b>${escapeHtml(lastResult.title)}</b></font></p>
+    <p style="margin:0 0 10pt 0;font-family:'Times New Roman',Times,serif;font-size:12pt;"><font face="Times New Roman" size="3" color="#000000"><b>Түрі:</b> ${escapeHtml(lastResult.type)} | <b>Орындаушы:</b> ${escapeHtml(lastResult.worker)} | <b>Күні:</b> ${escapeHtml(lastResult.date)}</font></p>
+    <hr style="border:none;border-top:1px solid #94a3b8;margin:0 0 12pt 0;">
+    ${paragraphs}
+  </div>
+</body>
+</html>`;
+
+      downloadBlob(new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" }), `${slug}_ҚМЖ.doc`);
+      showToast(".DOC жүктелді (Times New Roman 12pt)");
+    }
+
+    function copyResult() {
+      if (!lastResult) return;
+      navigator.clipboard?.writeText(stripForbiddenReview(lastResult.body));
+      showToast("Мәтін көшірілді");
+    }
+  </script>
+</body>
+</html>
