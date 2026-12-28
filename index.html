@@ -268,3 +268,266 @@
   </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Диардың AI Офисі</title>
+  <style>
+    :root {
+      --glass: rgba(255, 255, 255, 0.78);
+      --border: rgba(255, 255, 255, 0.95);
+      --text: #0f2940;
+      --muted: #4b6b84;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0f7ff 0%, #b8e6ff 50%, #9ad7f7 100%);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      margin: 14px 18px 0; padding: 12px 20px; border-radius: 20px;
+      background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.1);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      display: grid; place-items: center; color: #fff; font-weight: 800;
+    }
+    .brand h1 { font-size: 17px; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .badge {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #fff; color: #0369a1;
+    }
+    main {
+      flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px;
+      padding: 16px 18px; max-width: 1400px; width: 100%; margin: 0 auto;
+    }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--glass); backdrop-filter: blur(14px); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: 0 18px 40px rgba(14, 84, 130, 0.14);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .scene {
+      position: relative; height: 380px;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 55%, #f0f9ff 100%);
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute; background: rgba(255,255,255,0.85); border-radius: 999px;
+      width: 120px; height: 30px; top: 36px; left: 15%;
+    }
+    .cloud.c2 { width: 150px; height: 34px; top: 68px; left: 58%; }
+    .floor {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 42%;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border-top: 2px solid #fff;
+    }
+    .sofa {
+      position: absolute; bottom: 56px; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 42px; border-radius: 20px 20px 8px 8px;
+      background: linear-gradient(180deg, #a3e635, #65a30d); border: 2px solid #ecfccb;
+    }
+    .desk {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      width: 250px; height: 18px; border-radius: 999px;
+      background: rgba(255,255,255,0.9); border: 1px solid #fff;
+    }
+    .agent {
+      position: absolute; width: 100px; display: flex; flex-direction: column;
+      align-items: center; cursor: pointer; transition: 0.2s; z-index: 3;
+    }
+    .agent:hover { transform: translateY(-6px); }
+    .agent.diar { left: 14%; bottom: 108px; }
+    .agent.viktor { left: 42%; bottom: 124px; }
+    .agent.olzhas { right: 14%; bottom: 108px; }
+    .ring {
+      width: 64px; height: 64px; border-radius: 50%; background: #fff;
+      display: grid; place-items: center; font-size: 28px;
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.2); border: 3px solid transparent;
+    }
+    .agent.active .ring { border-color: #0ea5e9; }
+    .name {
+      margin-top: 6px; padding: 3px 10px; border-radius: 999px;
+      background: #fff; font-size: 12px; font-weight: 700;
+    }
+    .role { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px;
+      background: rgba(255,255,255,0.5);
+    }
+    .card {
+      padding: 10px; border-radius: 14px; background: rgba(255,255,255,0.85);
+      border: 1.5px solid #fff; cursor: pointer; font-size: 12px;
+    }
+    .card.active { border-color: #0ea5e9; background: #e0f2fe; }
+    .chat-head {
+      padding: 12px 16px; border-bottom: 1px solid #fff;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .messages {
+      flex: 1; padding: 14px; overflow-y: auto; display: flex;
+      flex-direction: column; gap: 10px; min-height: 280px; max-height: 380px;
+    }
+    .msg {
+      padding: 10px 14px; border-radius: 14px; font-size: 13.5px;
+      line-height: 1.5; white-space: pre-wrap;
+    }
+    .msg.user { align-self: flex-end; background: #0284c7; color: #fff; max-width: 82%; }
+    .msg.ai { align-self: flex-start; background: #fff; max-width: 94%; }
+    .composer {
+      padding: 12px 14px; border-top: 1px solid #fff;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    textarea {
+      width: 100%; height: 64px; resize: none; border-radius: 12px;
+      border: 1px solid #bae6fd; padding: 8px 10px; font-family: inherit;
+    }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: none; border-radius: 10px; padding: 8px 14px;
+      font-weight: 600; cursor: pointer; font-size: 13px;
+    }
+    .send { background: #0284c7; color: #fff; }
+    .doc { background: #22c55e; color: #052e16; }
+    .clr { background: #e2e8f0; color: #334155; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <h1>Диардың AI Офисі</h1>
+        <p>Сабақ жоспары, презентация және зерттеу кеңістігі</p>
+      </div>
+    </div>
+    <div class="badge">Times New Roman • 12 pt</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="scene">
+        <div class="cloud"></div>
+        <div class="cloud c2"></div>
+        <div class="floor"></div>
+        <div class="sofa"></div>
+        <div class="desk"></div>
+
+        <div class="agent diar active" data-agent="diar">
+          <div class="ring">👑</div>
+          <div class="name">Диар</div>
+          <div class="role">Бас стратег</div>
+        </div>
+        <div class="agent viktor" data-agent="viktor">
+          <div class="ring">🎨</div>
+          <div class="name">Виктор</div>
+          <div class="role">Презентация</div>
+        </div>
+        <div class="agent olzhas" data-agent="olzhas">
+          <div class="ring">📘</div>
+          <div class="name">Олжас</div>
+          <div class="role">ҚМЖ • Әдіскер</div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card active" data-agent="diar"><b>👑 Диар</b><br>Зерттеу және талдау</div>
+        <div class="card" data-agent="viktor"><b>🎨 Виктор</b><br>Слайдтар мен дизайн</div>
+        <div class="card" data-agent="olzhas"><b>📘 Олжас</b><br>Толық ҚМЖ құру</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="chat-head">
+        <b id="activeTitle">Агент: Диар</b>
+        <span id="status" style="font-size:12px;color:#0369a1;">Дайын</span>
+      </div>
+      <div class="messages" id="messages">
+        <div class="msg ai">Сәлем! Тақырыпты, сыныпты және пәнді жаз — мен толық ақпарат пен дайын материал құрап беремін.</div>
+      </div>
+      <div class="composer">
+        <textarea id="input" placeholder="Мысалы: Физика 8-сынып, Ом заңына толық ҚМЖ жасап бер..."></textarea>
+        <div class="btns">
+          <button class="send" id="sendBtn">Тапсырма беру</button>
+          <button class="doc" id="docBtn">.DOC жүктеу (12pt)</button>
+          <button class="clr" id="clearBtn">Тазарту</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const AGENTS = {
+      diar: { name: "Диар", system: "Сен Диарсың — бас стратег. Берілген тақырып бойынша нақты деректермен, мысалдармен және толық түсіндірмемен қазақ тілінде жауап бер." },
+      viktor: { name: "Виктор", system: "Сен Викторсың — презентация маманы. Берілген тақырып бойынша 8-10 слайдтан тұратын толық презентация құра." },
+      olzhas: { name: "Олжас", system: "Сен Олжассың — әдіскер. ҚР стандартына сай толық ҚМЖ (мақсат, критерий, кезеңдер, нақты тапсырмалар, дескрипторлар) жаз." }
+    };
+    let current = "diar", lastText = "";
+    const msgs = document.getElementById("messages"), st = document.getElementById("status"),
+          title = document.getElementById("activeTitle"), inp = document.getElementById("input");
+
+    function select(k) {
+      current = k;
+      title.textContent = "Агент: " + AGENTS[k].name;
+      document.querySelectorAll("[data-agent]").forEach(el => el.classList.toggle("active", el.dataset.agent === k));
+    }
+    document.querySelectorAll("[data-agent]").forEach(el => el.addEventListener("click", () => select(el.dataset.agent)));
+
+    function add(text, cls) {
+      const d = document.createElement("div");
+      d.className = "msg " + cls;
+      d.textContent = text;
+      msgs.appendChild(d);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    async function send() {
+      const t = inp.value.trim();
+      if (!t) return;
+      add(AGENTS[current].name + ": " + t, "user");
+      inp.value = "";
+      st.textContent = "Жауап дайындалуда...";
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ agent: current, system: AGENTS[current].system, message: t, prompt: t })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "API error " + res.status);
+        const reply = data.reply || data.text || data.result || data.content || JSON.stringify(data);
+        lastText = reply;
+        add(reply, "ai");
+        st.textContent = "Дайын";
+      } catch (e) {
+        st.textContent = "Қате";
+        add("⚠️ /api/chat қатесі: " + e.message, "ai");
+      }
+    }
+
+    document.getElementById("sendBtn").onclick = send;
+    inp.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
+    document.getElementById("clearBtn").onclick = () => { msgs.innerHTML = ""; lastText = ""; add("Чат тазартылды.", "ai"); };
+    document.getElementById("docBtn").onclick = () => {
+      if (!lastText) return alert("Алдымен жауап алыңыз.");
+      const html = `<html xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:12pt;">${lastText.replace(/\n/g,"<br>")}</body></html>`;
+      const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ai-office-${current}.doc`;
+      a.click();
+    };
+  </script>
+</body>
+</html>
