@@ -35,7 +35,7 @@
           parts: [{ text: userText }]
         }
       ],
-      tools: [{ google_search: {} }]
+      
     };
 
     const r = await fetch(endpoint, {
