@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Диардың 3D E-Office</title>
+  <title>Диардың ЖИ офисі</title>
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <style>
     :root {
@@ -162,7 +162,7 @@
       padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* 3D E-Office: balanced contrast, warm brown furniture & slate-blue screens */
+    /* 3D AI Office: balanced contrast, warm brown furniture & slate-blue screens */
     .office-head {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
@@ -269,17 +269,46 @@
       display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fef3c7; font-weight: 600;
     }
 
+    /* Modern 3D Smart TV */
     .studio-3d {
-      position: absolute; right: 24px; bottom: 22px; width: 170px; height: 132px;
-      border-radius: 14px; background: #d8d0c5; border: 1.5px solid #64748b;
-      padding: 10px; text-align: center; z-index: 3; color: #1e293b;
+      position: absolute; right: 20px; bottom: 18px; width: 188px; height: 146px;
+      background: transparent; border: none; padding: 0; text-align: center; z-index: 4;
+      perspective: 700px;
     }
-    .studio-3d small { font-size: 10px; color: #1e293b; font-weight: 700; }
-    .canvas-screen {
-      margin-top: 8px; height: 74px; border-radius: 8px;
-      background: #233852; border: 1px solid #7dd3fc;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 11px; color: #f1f5f9;
+    .tv-bezel {
+      position: relative; width: 100%; height: 112px; border-radius: 10px; padding: 6px 6px 10px;
+      background: linear-gradient(155deg, #1f2937 0%, #0b1120 65%, #334155 100%);
+      border: 1.5px solid #64748b; transform: rotateY(-12deg) rotateX(4deg);
+      box-shadow: -8px 14px 24px rgba(15, 23, 42, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .tv-screen {
+      width: 100%; height: 100%; border-radius: 6px; overflow: hidden; position: relative;
+      background:
+        radial-gradient(circle at 22% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
+        linear-gradient(135deg, #0f2947 0%, #16324f 55%, #0c1b2e 100%);
+      border: 1px solid #38bdf8;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f8fafc;
+    }
+    .tv-glare {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 38%, transparent 40%);
+    }
+    .tv-label-top { font-size: 8.5px; letter-spacing: 0.08em; color: #7dd3fc; font-weight: 700; text-transform: uppercase; }
+    .tv-title { font-size: 11.5px; font-weight: 700; color: #f8fafc; margin-top: 3px; }
+    .tv-sub { font-size: 9px; color: #cbd5e1; margin-top: 2px; }
+    .tv-led {
+      position: absolute; right: 16px; bottom: 3px; width: 6px; height: 3px; border-radius: 999px;
+      background: #38bdf8; box-shadow: 0 0 6px #38bdf8;
+    }
+    .tv-neck {
+      width: 26px; height: 12px; margin: 0 auto;
+      background: linear-gradient(180deg, #475569, #1e293b);
+      clip-path: polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%);
+    }
+    .tv-stand-base {
+      width: 96px; height: 8px; margin: 0 auto; border-radius: 999px;
+      background: linear-gradient(90deg, #334155, #94a3b8, #334155);
+      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.45);
     }
 
     .desk-3d {
@@ -365,23 +394,22 @@
 <body>
   <aside>
     <div class="brand">
-      <div class="logo">3D</div>
-      <div><h1>ДИАР E-OFFICE</h1><p>3D Жанды кеңсе</p></div>
+      <div class="logo">ЖИ</div>
+      <div><h1>ДИАРДЫҢ ЖИ ОФІСІ</h1><p>3D Жанды кеңсе</p></div>
     </div>
     <div class="nav-label">Негізгі мәзір</div>
     <button class="nav-btn" data-tab="dash">Басты панель</button>
     <button class="nav-btn active" data-tab="tasks">AI тапсырмалар</button>
     <button class="nav-btn" data-tab="agents">Агенттер</button>
-    <button class="nav-btn" data-tab="office">3D E-Office</button>
+    <button class="nav-btn" data-tab="office">3D ЖИ Офис</button>
     <button class="nav-btn" data-tab="history">Тапсырмалар тарихы</button>
   </aside>
 
   <div class="main">
     <header>
-      <div class="crumbs">3D E-OFFICE / <b id="crumbTitle">AI тапсырмалар</b></div>
+      <div class="crumbs">ДИАРДЫҢ ЖИ ОФІСІ / <b id="crumbTitle">AI тапсырмалар</b></div>
       <div class="top-badges">
         <span class="pill"><span class="dot"></span> 3 маман • 3 ПК</span>
-        <span class="pill">Times New Roman 12 pt</span>
         <button class="btn btn-dark" style="padding:5px 11px;font-size:11.5px;" id="soundToggleBtn" onclick="toggleSound()">Дыбыс: Қосулы</button>
       </div>
     </header>
@@ -389,9 +417,9 @@
     <div class="content">
       <section class="view" id="view-dash">
         <div class="grid-3">
-          <div class="card"><h3>3D Кеңсе</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Контрасты теңгерілген кеңсе, коңыр диван, терезе, гүл, кофемашина және жеке ДК-лер.</p></div>
+          <div class="card"><h3>3D ЖИ Офис</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Контрасты теңгерілген кеңсе, қоңыр жиһаз, 3D теледидар, терезе, гүл, кофемашина және жеке ДК-лер.</p></div>
           <div class="card"><h3 id="statCount">0 тапсырма</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Осы сессияда орындалған материалдар.</p></div>
-          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word (12 pt) және ар бир слайдга өзүнчө сүрөт/схемалуу PowerPoint.</p></div>
+          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word құжаты және әр слайдқа жеке сурет/схемалы PowerPoint.</p></div>
         </div>
       </section>
 
@@ -464,7 +492,7 @@
         <div class="card">
           <div class="office-head">
             <div>
-              <h2 style="font-size:17px;">3D Жанды E-Office</h2>
+              <h2 style="font-size:17px;">Диардың ЖИ офисі</h2>
               <p id="officeStatus" style="font-size:12px;color:var(--muted);margin-top:3px;">Кеңсе режимі • Агентті бассаң, ID карточкасы шығады</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -505,16 +533,29 @@
 
             <div class="coffee-station">
               <div class="steam">~ ~ ~</div>
-              <div class="coffee-machine-body"><div class="coffee-led" id="coffeeLed">ESPRESSO</div><div class="coffee-cup"></div></div>
+              <div class="coffee-machine-body"><div class="coffee-led" id="coffeeLed">MIXED</div><div class="coffee-cup"></div></div>
               <div class="coffee-menu">
-                <button class="coffee-btn active" data-coffee="Эспрессо" onclick="brewCoffee('Эспрессо', this)">Эспрессо</button>
+                <button class="coffee-btn" data-coffee="Эспрессо" onclick="brewCoffee('Эспрессо', this)">Эспрессо</button>
                 <button class="coffee-btn" data-coffee="Американо" onclick="brewCoffee('Американо', this)">Американо</button>
                 <button class="coffee-btn" data-coffee="Капучино" onclick="brewCoffee('Капучино', this)">Капучино</button>
               </div>
             </div>
 
             <div class="lounge-3d"><div class="sofa-back">Жұмсақ диван</div><div class="sofa-seat"></div><div class="table-3d">Журнал үстелі</div></div>
-            <div class="studio-3d"><small>СТУДИЯ ЭКРАНЫ</small><div class="canvas-screen"><span>Слайд &amp; Фото</span><small style="color:#cbd5e1">3D Макет</small></div></div>
+
+            <div class="studio-3d">
+              <div class="tv-bezel">
+                <div class="tv-screen">
+                  <div class="tv-glare"></div>
+                  <span class="tv-label-top">Smart 3D TV</span>
+                  <strong class="tv-title" id="tvTopic">Слайд &amp; Фото</strong>
+                  <span class="tv-sub">4K Студия экраны</span>
+                </div>
+                <span class="tv-led"></span>
+              </div>
+              <div class="tv-neck"></div>
+              <div class="tv-stand-base"></div>
+            </div>
 
             <div class="person" id="p-diar" style="left:15%;top:152px;" onclick="openAgentModal('diar')">
               <div class="bubble" id="b-diar">ПК-да талдаймын</div>
@@ -573,9 +614,20 @@
       "Ойын / Квест": "Сабақ ойыны: Ереже, раундтар, сұрақтар, ұпай."
     };
 
-    let selectedType = "ҚМЖ", lastResult = "", modalAgentKey = "diar", currentDrink = "Эспрессо";
+    const COFFEE_TYPES = ["Эспрессо", "Американо", "Капучино"];
+    const DRINK_COLORS = { "Эспрессо": "#451a03", "Американо": "#1c1917", "Капучино": "#fef3c7" };
+    const agentDrinks = { diar: "Эспрессо", viktor: "Капучино", olzhas: "Американо" };
+
+    let selectedType = "ҚМЖ", lastResult = "", modalAgentKey = "diar";
     let soundEnabled = true, audioCtx = null;
     const historyList = [];
+
+    function pickRandomDrink(agentId) {
+      const choices = COFFEE_TYPES.filter(d => d !== agentDrinks[agentId]);
+      const drink = choices[Math.floor(Math.random() * choices.length)] || COFFEE_TYPES[Math.floor(Math.random() * COFFEE_TYPES.length)];
+      agentDrinks[agentId] = drink;
+      return drink;
+    }
 
     function playSoftTabSound() {
       if (!soundEnabled) return;
@@ -628,7 +680,7 @@
       return t.trim();
     }
 
-    const tabNames = { dash: "Басты панель", tasks: "AI тапсырмалар", agents: "Агенттер", office: "3D E-Office", history: "Тапсырмалар тарихы" };
+    const tabNames = { dash: "Басты панель", tasks: "AI тапсырмалар", agents: "Агенттер", office: "3D ЖИ Офис", history: "Тапсырмалар тарихы" };
     function openTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
@@ -655,40 +707,56 @@
       board:  { diar: ["36%","108px","Стратегия"],     viktor: ["48%","114px","Талқылау"],    olzhas: ["60%","108px","Критерий"] },
       studio: { diar: ["68%","335px","Тексерем"],      viktor: ["77%","345px","Слайд макет"], olzhas: ["85%","330px","Түзету"] }
     };
-    const DRINK_COLORS = { "Эспрессо": "#451a03", "Американо": "#1c1917", "Капучино": "#fef3c7" };
 
-    function setDrinkingState(id, active, drink = currentDrink) {
+    function setDrinkingState(id, active, drink) {
       const person = document.getElementById("p-" + id);
       if (!person) return;
+      const chosen = drink || agentDrinks[id] || "Эспрессо";
       const mug = person.querySelector(".coffee-mug");
-      if (mug) mug.style.borderTop = `4px solid ${DRINK_COLORS[drink] || "#fef3c7"}`;
+      if (mug) mug.style.borderTop = `4px solid ${DRINK_COLORS[chosen] || "#fef3c7"}`;
       person.classList.toggle("drinking", active);
     }
+
     function movePerson(id, coords, phrase, zone = "") {
       const el = document.getElementById("p-" + id), b = document.getElementById("b-" + id);
       if (!el || !b) return;
       el.classList.add("walking"); el.style.left = coords[0]; el.style.top = coords[1];
-      if (phrase) b.textContent = phrase;
-      setDrinkingState(id, zone === "lounge", currentDrink);
+      if (zone === "lounge") {
+        const drink = pickRandomDrink(id);
+        b.textContent = `${drink} ішемін`;
+        setDrinkingState(id, true, drink);
+      } else {
+        if (phrase) b.textContent = phrase;
+        setDrinkingState(id, false);
+      }
       setTimeout(() => el.classList.remove("walking"), 1450);
     }
+
     function sendAll(zone) {
       const set = SPOTS[zone];
-      if (set) Object.keys(set).forEach(k => movePerson(k, set[k], set[k][2], zone));
+      if (!set) return;
+      Object.keys(set).forEach(k => movePerson(k, set[k], set[k][2], zone));
+      if (zone === "lounge") {
+        document.getElementById("coffeeLed").textContent = "RANDOM";
+        document.getElementById("officeStatus").textContent =
+          `Диар: ${agentDrinks.diar}, Виктор: ${agentDrinks.viktor}, Олжас: ${agentDrinks.olzhas}`;
+      }
     }
+
     function brewCoffee(drink, btnEl) {
-      currentDrink = drink;
       document.querySelectorAll(".coffee-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      document.getElementById("coffeeLed").textContent = drink.toUpperCase();
-      document.getElementById("officeStatus").textContent = `${drink} дайындалды — агенттер кофе-аймаққа өтті`;
+      document.getElementById("coffeeLed").textContent = `${drink.toUpperCase()} +`;
       sendAll("lounge");
-      ["diar", "viktor", "olzhas"].forEach(k => {
-        const bubble = document.getElementById("b-" + k);
-        if (bubble) bubble.textContent = `${drink} ішемін`;
-        setDrinkingState(k, true, drink);
-      });
+      const picker = ["diar", "viktor", "olzhas"][Math.floor(Math.random() * 3)];
+      agentDrinks[picker] = drink;
+      const bubble = document.getElementById("b-" + picker);
+      if (bubble) bubble.textContent = `${drink} алдым`;
+      setDrinkingState(picker, true, drink);
+      document.getElementById("officeStatus").textContent =
+        `${AGENTS[picker].name} ${drink} алды • қалғандары өз кофесін таңдады`;
     }
+
     function openAgentModal(id) {
       const info = AGENTS[id]; if (!info) return;
       modalAgentKey = id;
@@ -707,7 +775,7 @@
       if (!autoLife) return;
       const k = keys[Math.floor(Math.random() * keys.length)];
       const z = zones[Math.floor(Math.random() * zones.length)];
-      movePerson(k, SPOTS[z][k], z === "lounge" ? `${currentDrink} ішемін` : SPOTS[z][k][2], z);
+      movePerson(k, SPOTS[z][k], SPOTS[z][k][2], z);
     }, 3400);
     function toggleAuto() {
       autoLife = !autoLife;
@@ -720,6 +788,8 @@
       const title = document.getElementById("taskTitle").value.trim() || selectedType;
       const desc = document.getElementById("taskDesc").value.trim();
       document.getElementById("boardTopic").textContent = title;
+      const tvTopic = document.getElementById("tvTopic");
+      if (tvTopic) tvTopic.textContent = title;
       sendAll("board");
 
       const prompt = [
@@ -825,16 +895,16 @@
           const slide = pptx.addSlide();
           slide.background = { color: "0B1320" };
           slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.14, h: 7.5, fill: { color: "38BDF8" } });
-          slide.addText(heading, { x: 0.55, y: 0.35, w: 12.2, h: 0.7, fontSize: 21, bold: true, color: "38BDF8", fontFace: "Times New Roman", wrap: true });
+          slide.addText(heading, { x: 0.55, y: 0.35, w: 12.2, h: 0.7, fontSize: 21, bold: true, color: "38BDF8", wrap: true });
           slide.addShape(pptx.ShapeType.line, { x: 0.55, y: 1.12, w: 12.2, h: 0, line: { color: "2A4365", width: 1.2 } });
 
           slide.addShape(pptx.ShapeType.roundRect, { x: 0.55, y: 1.4, w: 6.45, h: 5.15, fill: { color: "152438" }, line: { color: "2A4365", width: 1 }, rectRadius: 0.1 });
-          slide.addText(body, { x: 0.8, y: 1.62, w: 5.95, h: 4.72, fontSize: 11.5, color: "F1F5F9", fontFace: "Times New Roman", valign: "top", wrap: true, lineSpacingMultiple: 1.18 });
+          slide.addText(body, { x: 0.8, y: 1.62, w: 5.95, h: 4.72, fontSize: 11.5, color: "F1F5F9", valign: "top", wrap: true, lineSpacingMultiple: 1.18 });
 
           slide.addShape(pptx.ShapeType.roundRect, { x: 7.25, y: 1.4, w: 5.5, h: 4.25, fill: { color: "111E30" }, line: { color: "38BDF8", width: 1.2 }, rectRadius: 0.1 });
           slide.addImage({ data: slideImg, x: 7.38, y: 1.53, w: 5.24, h: 3.99, sizing: { type: "cover", w: 5.24, h: 3.99 } });
 
-          slide.addText(`${title}  •  ${idx + 1} / ${list.length}`, { x: 0.55, y: 6.92, w: 12.2, h: 0.35, fontSize: 10, color: "9FB3C8", fontFace: "Times New Roman", align: "right" });
+          slide.addText(`${title}  •  ${idx + 1} / ${list.length}`, { x: 0.55, y: 6.92, w: 12.2, h: 0.35, fontSize: 10, color: "9FB3C8", align: "right" });
         }
         await pptx.writeFile({ fileName: "diar-presentation.pptx" });
       } finally {
@@ -847,9 +917,9 @@
     document.getElementById("docBtn").onclick = () => {
       if (!lastResult) return alert("Алдымен тапсырманы орындатыңыз.");
       const cleaned = cleanOutputText(lastResult).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-      const html = `<html xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;">${cleaned.replace(/\n/g,"<br>")}</body></html>`;
+      const html = `<html xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body style="font-size:12pt;line-height:1.5;">${cleaned.replace(/\n/g,"<br>")}</body></html>`;
       const blob = new Blob(["\ufeff", html], { type: "application/msword" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "diar-e-office.doc"; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "diar-ai-office.doc"; a.click();
     };
     document.getElementById("pptxBtn").onclick = () => {
       if (!lastResult) return alert("Алдымен тапсырманы орындатыңыз.");
