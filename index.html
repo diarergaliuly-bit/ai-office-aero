@@ -78,8 +78,19 @@
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 
     .content { padding: 20px; flex: 1; overflow-y: auto; }
-    .view { display: none; }
-    .view.active { display: block; }
+    .view {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .view.active {
+      display: block;
+      animation: tabFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
     .card {
       background: var(--card); border: 1px solid var(--border);
@@ -97,8 +108,9 @@
       background: linear-gradient(160deg, #1b2d44 0%, #121f31 100%);
       border: 1.5px solid #355276; border-radius: 16px; padding: 16px;
       display: flex; gap: 14px; align-items: center; cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .id-card:hover { border-color: var(--cyan); }
+    .id-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
     .id-photo {
       width: 74px; height: 74px; border-radius: 14px;
       border: 1.5px solid #64748b; background: #e8e2d5; overflow: hidden; flex-shrink: 0;
@@ -150,16 +162,17 @@
       padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* 3D E-Office: balanced slate-blue & warm beige/white contrast */
+    /* 3D E-Office: balanced contrast, warm brown furniture & slate-blue screens */
     .office-head {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
     }
     .room-3d {
       position: relative; height: 555px; border-radius: 20px; overflow: hidden;
-      border: 2px solid #94a3b8;
-      background: linear-gradient(180deg, #ede6d8 0%, #dfd5c3 60%, #cfc3ae 100%);
+      border: 2px solid #5c6b7d;
+      background: linear-gradient(180deg, #b9ad9b 0%, #a59886 58%, #8f8271 100%);
       perspective: 1100px;
+      box-shadow: inset 0 0 90px rgba(15, 23, 42, 0.32);
     }
     .windows-row {
       position: absolute; left: 130px; right: 230px; top: 18px; height: 92px;
@@ -167,38 +180,39 @@
     }
     .office-window {
       flex: 1; border-radius: 10px;
-      background: linear-gradient(180deg, #dbeafe 0%, #f8fafc 85%);
-      border: 3px solid #cbd5e1; position: relative;
+      background: linear-gradient(180deg, #9fb8cc 0%, #cfd9e0 85%);
+      border: 3px solid #64748b; position: relative;
     }
     .office-window::after {
-      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #94a3b8;
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #64748b;
     }
     .floor-3d {
       position: absolute; left: -6%; right: -6%; bottom: -18%; height: 63%;
       transform: rotateX(42deg); transform-origin: bottom center;
       background:
-        repeating-linear-gradient(90deg, rgba(71,85,105,0.22) 0 1px, transparent 1px 76px),
-        repeating-linear-gradient(0deg, rgba(71,85,105,0.18) 0 1px, transparent 1px 52px),
-        linear-gradient(180deg, #e7e1d6 0%, #d6cec0 100%);
-      border-top: 3px solid #64748b;
+        repeating-linear-gradient(90deg, rgba(30, 41, 59, 0.26) 0 1px, transparent 1px 76px),
+        repeating-linear-gradient(0deg, rgba(30, 41, 59, 0.22) 0 1px, transparent 1px 52px),
+        linear-gradient(180deg, #b8ad9d 0%, #9b9080 100%);
+      border-top: 3px solid #475569;
     }
 
     .board-3d {
       position: absolute; left: 50%; top: 18px; transform: translateX(-50%) translateZ(10px);
       width: 330px; height: 84px; border-radius: 12px;
-      background: #1e2d40; border: 2px solid #475569;
+      background: #233852; border: 2px solid #7dd3fc;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      z-index: 2; color: #f1f5f9;
+      z-index: 2; color: #f8fafc;
     }
     .board-3d small { font-size: 10px; color: #93c5fd; letter-spacing: 0.09em; }
     .board-3d strong { font-size: 16px; margin-top: 4px; color: #f8fafc; }
 
     .shelf-3d {
       position: absolute; right: 24px; top: 18px; width: 176px; height: 92px;
-      border-radius: 10px; background: #f8fafc; border: 1.5px solid #94a3b8;
-      padding: 10px; z-index: 2;
+      border-radius: 10px; background: #d8d0c5; border: 1.5px solid #64748b;
+      padding: 10px; z-index: 2; color: #1e293b;
     }
-    .shelf-3d small { display: block; font-size: 10px; color: #334155; text-align: center; margin-bottom: 8px; font-weight: 700; }
+    .shelf-3d small { display: block; font-size: 10px; color: #1e293b; text-align: center; margin-bottom: 8px; font-weight: 700; }
     .shelf-row { display: flex; gap: 4px; align-items: flex-end; height: 48px; border-bottom: 4px solid #64748b; padding-bottom: 2px; }
     .shelf-row i { display: block; width: 11px; border-radius: 2px 2px 0 0; }
 
@@ -208,7 +222,7 @@
       position: absolute; left: 22px; bottom: 16px; width: 136px; z-index: 4;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
     }
-    .steam { font-size: 13px; color: #475569; letter-spacing: 3px; animation: steamUp 2.2s ease-in-out infinite; }
+    .steam { font-size: 13px; color: #334155; letter-spacing: 3px; animation: steamUp 2.2s ease-in-out infinite; }
     @keyframes steamUp {
       0% { opacity: 0.25; transform: translateY(4px); }
       50% { opacity: 0.9; transform: translateY(-6px); }
@@ -240,25 +254,30 @@
     .lounge-3d { position: absolute; left: 174px; bottom: 22px; width: 215px; height: 112px; z-index: 3; }
     .sofa-back {
       height: 46px; border-radius: 14px 14px 4px 4px;
-      background: #475569; border: 1.5px solid #94a3b8;
+      background: linear-gradient(180deg, #7f5539, #5c3d28);
+      border: 1.5px solid #b08968;
       display: flex; align-items: center; justify-content: center; font-size: 11px; color: #f8fafc;
     }
-    .sofa-seat { height: 26px; margin-top: -4px; border-radius: 8px; background: #64748b; border: 1px solid #cbd5e1; }
+    .sofa-seat {
+      height: 26px; margin-top: -4px; border-radius: 8px;
+      background: linear-gradient(180deg, #9c6644, #6f4518);
+      border: 1px solid #ddb892;
+    }
     .table-3d {
       width: 120px; height: 24px; margin: 10px auto 0; border-radius: 8px;
-      background: #f8fafc; border: 1.5px solid #94a3b8;
-      display: flex; align-items: center; justify-content: center; font-size: 10px; color: #1e293b; font-weight: 600;
+      background: #6f4518; border: 1.5px solid #b08968;
+      display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fef3c7; font-weight: 600;
     }
 
     .studio-3d {
       position: absolute; right: 24px; bottom: 22px; width: 170px; height: 132px;
-      border-radius: 14px; background: #f8fafc; border: 1.5px solid #94a3b8;
-      padding: 10px; text-align: center; z-index: 3;
+      border-radius: 14px; background: #d8d0c5; border: 1.5px solid #64748b;
+      padding: 10px; text-align: center; z-index: 3; color: #1e293b;
     }
-    .studio-3d small { font-size: 10px; color: #334155; font-weight: 700; }
+    .studio-3d small { font-size: 10px; color: #1e293b; font-weight: 700; }
     .canvas-screen {
       margin-top: 8px; height: 74px; border-radius: 8px;
-      background: #1e2d40; border: 1px solid #475569;
+      background: #233852; border: 1px solid #7dd3fc;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-size: 11px; color: #f1f5f9;
     }
@@ -272,14 +291,17 @@
     .desk-3d.d3 { right: 12%; top: 185px; }
     .pc-monitor {
       width: 68px; height: 42px; border-radius: 6px;
-      background: #1e2d40; border: 2px solid #64748b;
+      background: linear-gradient(135deg, #2b4c7e, #1d3557);
+      border: 2px solid #93c5fd;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.3);
       display: flex; align-items: center; justify-content: center;
       font-size: 9px; color: #f8fafc; font-weight: 700;
     }
     .pc-stand { width: 14px; height: 6px; background: #475569; }
     .desk-top {
       width: 100%; height: 34px; border-radius: 8px 8px 14px 14px;
-      background: #64748b; border: 1.5px solid #cbd5e1;
+      background: linear-gradient(180deg, #7c583a, #5c3f28);
+      border: 1.5px solid #b08968;
       display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
       font-size: 10px; color: #f8fafc; font-weight: 600;
     }
@@ -290,7 +312,7 @@
       transition: left 1.4s ease, top 1.4s ease; cursor: pointer; z-index: 6;
     }
     .bubble {
-      background: #1e2d40; border: 1px solid #64748b; color: #f8fafc;
+      background: #1e2d40; border: 1px solid #7dd3fc; color: #f8fafc;
       font-size: 10px; padding: 3px 8px; border-radius: 999px; margin-bottom: 4px; white-space: nowrap;
     }
     .avatar-svg { width: 50px; height: 66px; }
@@ -360,15 +382,16 @@
       <div class="top-badges">
         <span class="pill"><span class="dot"></span> 3 маман • 3 ПК</span>
         <span class="pill">Times New Roman 12 pt</span>
+        <button class="btn btn-dark" style="padding:5px 11px;font-size:11.5px;" id="soundToggleBtn" onclick="toggleSound()">Дыбыс: Қосулы</button>
       </div>
     </header>
 
     <div class="content">
       <section class="view" id="view-dash">
         <div class="grid-3">
-          <div class="card"><h3>3D Кеңсе</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Сұрғылт-көк контрасты теңгерілген кеңсе, терезе, гүл, диван, кофемашина және жеке ДК-лер.</p></div>
+          <div class="card"><h3>3D Кеңсе</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Контрасты теңгерілген кеңсе, коңыр диван, терезе, гүл, кофемашина және жеке ДК-лер.</p></div>
           <div class="card"><h3 id="statCount">0 тапсырма</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Осы сессияда орындалған материалдар.</p></div>
-          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word (12 pt) және әр слайдқа жеке сурет/схемалы PowerPoint.</p></div>
+          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word (12 pt) және ар бир слайдга өзүнчө сүрөт/схемалуу PowerPoint.</p></div>
         </div>
       </section>
 
@@ -551,7 +574,38 @@
     };
 
     let selectedType = "ҚМЖ", lastResult = "", modalAgentKey = "diar", currentDrink = "Эспрессо";
+    let soundEnabled = true, audioCtx = null;
     const historyList = [];
+
+    function playSoftTabSound() {
+      if (!soundEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.055);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.025, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } catch {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById("soundToggleBtn");
+      if (btn) btn.textContent = "Дыбыс: " + (soundEnabled ? "Қосулы" : "Өшірулі");
+      if (soundEnabled) playSoftTabSound();
+    }
 
     function updateClock() {
       const el = document.getElementById("officeClock");
@@ -579,6 +633,7 @@
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + tab));
       document.getElementById("crumbTitle").textContent = tabNames[tab];
+      playSoftTabSound();
     }
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => openTab(b.dataset.tab));
 
@@ -590,6 +645,7 @@
         c.classList.add("active"); selectedType = c.dataset.type;
         agentSelect.value = TYPE_AGENT[selectedType] || agentSelect.value;
         document.getElementById("outMeta").textContent = `Орындаушы: ${AGENTS[agentSelect.value].name} • Түрі: ${selectedType}`;
+        playSoftTabSound();
       };
     });
 
