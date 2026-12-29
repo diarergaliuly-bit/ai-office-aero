@@ -139,7 +139,6 @@
       padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* Living E-Office */
     .office-head {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
@@ -216,9 +215,7 @@
       font-size: 10px; padding: 3px 8px; border-radius: 999px; margin-bottom: 4px;
       white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.35);
     }
-    .avatar-svg {
-      width: 48px; height: 62px; filter: drop-shadow(0 0 10px rgba(34,211,238,0.25));
-    }
+    .avatar-svg { width: 48px; height: 62px; filter: drop-shadow(0 0 10px rgba(34,211,238,0.25)); }
     .person.walking .leg-l { animation: stepL 0.35s ease-in-out infinite alternate; transform-origin: 20px 44px; }
     .person.walking .leg-r { animation: stepR 0.35s ease-in-out infinite alternate; transform-origin: 28px 44px; }
     @keyframes stepL { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
@@ -264,7 +261,7 @@
         <div class="grid-3">
           <div class="card"><h3>Жанды E-Office</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Агенттер өз бетінше қозғалады, кофе ішеді және тақтада талқылайды.</p></div>
           <div class="card"><h3 id="statCount">0 тапсырма</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Осы сессияда орындалған материалдар.</p></div>
-          <div class="card"><h3>DOC & PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">ҚМЖ — Word (12 pt), презентация — иллюстрациялы PowerPoint.</p></div>
+          <div class="card"><h3>DOC & PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">ҚМЖ — Word (12 pt), презентация — фото + схемалы PowerPoint.</p></div>
         </div>
       </section>
 
@@ -319,7 +316,7 @@
       <section class="view" id="view-agents">
         <div class="grid-3">
           <div class="card"><h3>Диар</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Бас стратег. Есептер, зертхана және талдау.</p></div>
-          <div class="card"><h3>Виктор</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Презентация және ойын/квест маманы. Иллюстрациялы слайдтар.</p></div>
+          <div class="card"><h3>Виктор</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Презентация және ойын/квест маманы. Фото + схемалы слайдтар.</p></div>
           <div class="card"><h3>Олжас</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Әдіскер. ҚР стандартына сай ҚМЖ және тест.</p></div>
         </div>
       </section>
@@ -410,9 +407,7 @@
         </div>
       </section>
     </div>
-  </div>
-
-  <script>
+  </div><script>
     const AGENTS = {
       diar: { name: "Диар", system: "Сен Диарсың — бас стратег. Нақты, логикалық, қазақ тілінде жаз. #, *, **, ---, ===, $ таңбаларын қолданба." },
       viktor: { name: "Виктор", system: "Сен Викторсың — презентация маманы. Слайдтарды таза құрылыммен жаз. #, *, **, ---, ===, $ таңбаларын қолданба." },
@@ -476,7 +471,6 @@
       };
     });
 
-    // Living E-Office movement
     const SPOTS = {
       desk:   { diar: ["18%","155px","Есептеймін"], viktor: ["46%","205px","Макет құрам"], olzhas: ["72%","155px","ҚМЖ жазам"] },
       lounge: { diar: ["5%","345px","Кофе ішем"],   viktor: ["12%","355px","Үзіліс"],      olzhas: ["19%","340px","Латте алдым"] },
@@ -594,29 +588,74 @@
       return c.toDataURL("image/png");
     }
 
-    function downloadPptx(title, text) {
+    async function fetchWebImage(query) {
+      try {
+        const res = await fetch(`/api/image?q=${encodeURIComponent(query)}`);
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.dataUrl || null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function downloadPptx(title, text) {
       if (!window.PptxGenJS) return alert("PptxGenJS жүктелмеді.");
-      const pptx = new PptxGenJS();
-      pptx.layout = "LAYOUT_16x9";
+      const btn = document.getElementById("pptxBtn");
+      const oldLabel = btn ? btn.textContent : "";
+      if (btn) { btn.textContent = "Суреттер ізделуде..."; btn.disabled = true; }
 
-      const clean = cleanOutputText(text);
-      const rawBlocks = clean.split(/(?=Слайд\s+\d+\s*:)/gi).map(b => b.trim()).filter(Boolean);
-      const blocks = rawBlocks.length > 1 && !/^Слайд\s+1\s*:/i.test(rawBlocks[0]) ? rawBlocks.slice(1) : rawBlocks;
+      try {
+        const pptx = new PptxGenJS();
+        pptx.layout = "LAYOUT_16x9";
 
-      (blocks.length ? blocks : [clean]).forEach((block, idx) => {
-        const lines = block.split("\n").map(l => cleanOutputText(l)).filter(Boolean);
-        const heading = (lines[0] || `${title} — Слайд ${idx + 1}`).replace(/^Слайд\s+\d+\s*:\s*/i, `Слайд ${idx + 1}: `);
-        const body = lines.slice(1).join("\n");
-        const img = createIllustration(`${title} ${heading}`, idx);
+        const clean = cleanOutputText(text);
+        const rawBlocks = clean.split(/(?=Слайд\s+\d+\s*:)/gi).map(b => b.trim()).filter(Boolean);
+        const blocks = rawBlocks.length > 1 && !/^Слайд\s+1\s*:/i.test(rawBlocks[0]) ? rawBlocks.slice(1) : rawBlocks;
+        const list = blocks.length ? blocks : [clean];
+        const mainImg = await fetchWebImage(title);
 
-        const slide = pptx.addSlide();
-        slide.background = { color: "071324" };
-        slide.addText(heading, { x: 0.5, y: 0.35, w: 12.2, h: 0.8, fontSize: 22, bold: true, color: "22D3EE", fontFace: "Times New Roman", wrap: true });
-        slide.addText(body, { x: 0.5, y: 1.35, w: 7.0, h: 5.5, fontSize: 12, color: "E6F1FF", fontFace: "Times New Roman", valign: "top", wrap: true });
-        slide.addImage({ data: img, x: 7.8, y: 1.6, w: 4.8, h: 3.3 });
-      });
+        for (let idx = 0; idx < list.length; idx++) {
+          const block = list[idx];
+          const lines = block.split("\n").map(l => cleanOutputText(l)).filter(Boolean);
+          const rawTitle = lines[0] || `${title} — Слайд ${idx + 1}`;
+          const heading = rawTitle.replace(/^Слайд\s+\d+\s*:\s*/i, `Слайд ${idx + 1}: `);
+          const subTopic = rawTitle.replace(/^Слайд\s+\d+\s*:\s*/i, "").trim();
+          const body = lines.slice(1).join("\n");
 
-      pptx.writeFile({ fileName: "diar-presentation.pptx" });
+          const slideImg = (await fetchWebImage(`${title} ${subTopic}`)) || mainImg || createIllustration(`${title} ${heading}`, idx);
+
+          const slide = pptx.addSlide();
+          slide.background = { color: "06101F" };
+          slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.16, h: 7.5, fill: { color: "22D3EE" } });
+          slide.addShape(pptx.ShapeType.line, { x: 0.55, y: 1.18, w: 12.2, h: 0, line: { color: "1E4E79", width: 1.5 } });
+          slide.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 1.45, w: 6.85, h: 5.25,
+            fill: { color: "0C1F38" }, line: { color: "17355D", width: 1 }, rectRadius: 0.12
+          });
+          slide.addShape(pptx.ShapeType.roundRect, {
+            x: 7.65, y: 1.45, w: 5.1, h: 3.65,
+            fill: { color: "091A30" }, line: { color: "22D3EE", width: 1.5 }, rectRadius: 0.12
+          });
+          slide.addText(heading, {
+            x: 0.55, y: 0.35, w: 12.2, h: 0.72,
+            fontSize: 22, bold: true, color: "22D3EE", fontFace: "Times New Roman", wrap: true
+          });
+          slide.addText(body, {
+            x: 0.8, y: 1.65, w: 6.35, h: 4.85,
+            fontSize: 12, color: "E8F2FF", fontFace: "Times New Roman", valign: "top", wrap: true, lineSpacingMultiple: 1.25
+          });
+          slide.addImage({ data: slideImg, x: 7.77, y: 1.57, w: 4.86, h: 3.41 });
+          slide.addText(`Диардың E-Office  •  ${title}  •  ${idx + 1} / ${list.length}`, {
+            x: 0.55, y: 6.95, w: 12.2, h: 0.35,
+            fontSize: 10, color: "64748B", fontFace: "Times New Roman", align: "right"
+          });
+        }
+
+        await pptx.writeFile({ fileName: "diar-presentation.pptx" });
+      } finally {
+        if (btn) { btn.textContent = oldLabel || "PowerPoint (.pptx)"; btn.disabled = false; }
+      }
     }
 
     document.getElementById("copyBtn").onclick = () => {
