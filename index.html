@@ -490,3 +490,49 @@
   </script>
 </body>
 </html>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>const TYPE_FORMATS = {
+  "ҚМЖ": `Формат: ҚР стандартына сай ҚМЖ (Word/.doc үшін).
+Бөлімдері: 1. Жалпы мәлімет, 2. Оқу және сабақ мақсаты, 3. Бағалау критерийлері, 4. Сабақ барысы (уақыт, мұғалім/оқушы әрекеті), 5. Тапсырмалар мен дескрипторлар, 6. Үй жұмысы.`,
+
+  "Презентация": `Формат: PowerPoint (.pptx) үшін дайын 8 слайд.
+Әр слайдты дәл осылай бөл:
+---
+СЛАЙД 1: Тақырыбы
+- Қысқа тезис 1
+- Қысқа тезис 2
+- Формула немесе мысал (бар болса)
+---`,
+
+  "Есептер": `Формат: Деңгейлік есептер (A, B, C). Әр есепте: Берілгені, Формуласы, Шешуі, Жауабы.`,
+  "Зертхана": `Формат: Зертханалық жұмыс. Тақырыбы, Мақсаты, Құрал-жабдықтар, Қауіпсіздік, Барысы, Кесте, Қорытынды.`,
+  "Тест": `Формат: 10 тест сұрағы (A, B, C, D) және соңында жауап кілті.`,
+  "Ойын / Квест": `Формат: Сабақ ойыны/квесті. Ереже, раундтар, сұрақтар, ұпай.`
+};function downloadPptx(title, text) {
+  if (!window.PptxGenJS) return alert("PptxGenJS жүктелмеді.");
+  const pptx = new PptxGenJS();
+  pptx.layout = "LAYOUT_16x9";
+
+  const blocks = text
+    .split(/\n---+\n/g)
+    .map(b => b.trim())
+    .filter(Boolean);
+
+  (blocks.length ? blocks : [text]).forEach((block, idx) => {
+    const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+    const heading = lines[0] || `${title} — Слайд ${idx + 1}`;
+    const body = lines.slice(1).join("\n");
+
+    const slide = pptx.addSlide();
+    slide.background = { color: "071324" };
+    slide.addText(heading, {
+      x: 0.6, y: 0.5, w: 12.1, h: 0.9,
+      fontSize: 26, bold: true, color: "22D3EE", fontFace: "Arial"
+    });
+    slide.addText(body, {
+      x: 0.6, y: 1.6, w: 12.1, h: 5.1,
+      fontSize: 16, color: "E6F1FF", fontFace: "Arial", valign: "top"
+    });
+  });
+
+  pptx.writeFile({ fileName: "diar-presentation.pptx" });
+}
