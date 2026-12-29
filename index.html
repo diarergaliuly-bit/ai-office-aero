@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Диардың AI Офисі</title>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <style>
     :root {
       --bg: #071324;
@@ -25,7 +26,6 @@
       min-height: 100vh;
       display: flex;
     }
-    /* Sidebar */
     aside {
       width: 240px;
       background: var(--sidebar);
@@ -67,7 +67,6 @@
       border-color: rgba(34, 211, 238, 0.35);
     }
 
-    /* Main area */
     .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
     header {
       height: 60px; border-bottom: 1px solid var(--border);
@@ -76,7 +75,7 @@
     }
     .crumbs { font-size: 13px; color: var(--muted); }
     .crumbs b { color: var(--text); }
-    .top-badges { display: flex; gap: 10px; align-items: center; }
+    .top-badges { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .pill {
       padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
       border: 1px solid var(--border); background: var(--card); color: var(--cyan);
@@ -88,7 +87,6 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Cards & Grids */
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 18px;
@@ -101,7 +99,6 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
-    /* Task Form */
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 16px; }
     .chip {
       padding: 6px 11px; border-radius: 8px; font-size: 12px; cursor: pointer;
@@ -117,7 +114,7 @@
     input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
     textarea { min-height: 110px; resize: vertical; }
     .btn {
-      border: none; border-radius: 10px; padding: 10px 16px; font-size: 13px;
+      border: none; border-radius: 10px; padding: 10px 15px; font-size: 13px;
       font-weight: 600; cursor: pointer; transition: 0.15s;
     }
     .btn-cyan { background: var(--cyan); color: #041322; width: 100%; margin-top: 14px; }
@@ -125,7 +122,6 @@
     .btn-green { background: var(--green); color: #042016; }
     .btn-dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
 
-    /* Output panel */
     .out-head {
       display: flex; justify-content: space-between; align-items: flex-start;
       border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; gap: 10px;
@@ -144,16 +140,13 @@
       padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* 2D Office */
     .office-head {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
     }
     .room-wrap {
       position: relative; height: 470px; border-radius: 16px;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.06), transparent 65%),
-        #061120;
+      background: radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.06), transparent 65%), #061120;
       border: 1px solid var(--border); overflow: hidden;
     }
     .board {
@@ -215,7 +208,6 @@
     }
     .w-role { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
 
-    /* History table */
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; font-size: 12px; }
@@ -248,16 +240,14 @@
     </header>
 
     <div class="content">
-      <!-- 1. Басты панель -->
       <section class="view" id="view-dash">
         <div class="grid-3">
           <div class="card"><h3>3 белсенді агент</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Диар, Виктор, Олжас тапсырмаға дайын.</p></div>
           <div class="card"><h3 id="statCount">0 тапсырма</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Осы сессияда орындалған материалдар.</p></div>
-          <div class="card"><h3>DOC экспорт</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Нәтижелер Times New Roman 12 pt форматында сақталады.</p></div>
+          <div class="card"><h3>DOC & PPTX экспорт</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">ҚМЖ — Word (12 pt), презентация — PowerPoint.</p></div>
         </div>
       </section>
 
-      <!-- 2. AI тапсырмалар -->
       <section class="view active" id="view-tasks">
         <div class="grid-2">
           <div class="card">
@@ -268,7 +258,7 @@
               <span class="chip" data-type="Зертхана">🧪 Зертхана</span>
               <span class="chip" data-type="Тест">📝 Тест</span>
               <span class="chip" data-type="Презентация">📊 Презентация</span>
-              <span class="chip" data-type="Ойын / Квест">🎮 Ойын / Тест</span>
+              <span class="chip" data-type="Ойын / Квест">🎮 Ойын / Квест</span>
             </div>
 
             <label>Тапсырма атауы</label>
@@ -290,31 +280,30 @@
           <div class="card">
             <div class="out-head">
               <div>
-                <h2 id="outTitle" style="font-size:17px;">Зертханалық / сабақ нәтижесі</h2>
-                <p id="outMeta" style="font-size:12px;color:var(--muted);margin-top:4px;">Орындаушы: Диар • Тапсырма беріңіз</p>
+                <h2 id="outTitle" style="font-size:17px;">Тапсырма нәтижесі</h2>
+                <p id="outMeta" style="font-size:12px;color:var(--muted);margin-top:4px;">Орындаушы: Олжас • Түрі: ҚМЖ</p>
               </div>
               <span class="status-pill" id="outStatus">Дайын</span>
             </div>
-            <div class="output-box" id="outputBox">Сол жақтан тапсырма түрін таңдап, тақырыпты жазыңыз. Жүйе /api/chat арқылы толық материал дайындап береді.</div>
+            <div class="output-box" id="outputBox">Сол жақтан тапсырма түрін таңдап, тақырыпты жазыңыз. Жүйе /api/chat арқылы форматқа сай материал дайындайды.</div>
             <div class="out-actions">
               <button class="btn btn-green" id="copyBtn">📋 Көшіру</button>
               <button class="btn btn-dark" id="docBtn">📄 Word (.doc)</button>
+              <button class="btn btn-dark" id="pptxBtn">📊 PowerPoint (.pptx)</button>
               <button class="btn btn-dark" id="printBtn">🖨 PDF / Басып шығару</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. Агенттер -->
       <section class="view" id="view-agents">
         <div class="grid-3">
-          <div class="card"><h3>👑 Диар</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Бас стратег. Тақырыпты зерттеп, формула, теория және толық түсіндірме береді.</p></div>
-          <div class="card"><h3>🎨 Виктор</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Презентация маманы. Слайд-слайд бойынша дайын мәтін мен дизайн ұсыныстарын құрады.</p></div>
-          <div class="card"><h3>📘 Олжас</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Әдіскер. ҚР стандартына сай толық ҚМЖ, критерийлер және дескрипторлар жазады.</p></div>
+          <div class="card"><h3>👑 Диар</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Бас стратег. Есептер, зертханалық жұмыстар және нақты талдау.</p></div>
+          <div class="card"><h3>🎨 Виктор</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Презентация және ойын/квест маманы. Слайд құрылымы мен сценарий.</p></div>
+          <div class="card"><h3>📘 Олжас</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Әдіскер. ҚР стандартына сай ҚМЖ және тест тапсырмалары.</p></div>
         </div>
       </section>
 
-      <!-- 4. 2D AI Офисі -->
       <section class="view" id="view-office">
         <div class="card">
           <div class="office-head">
@@ -329,10 +318,7 @@
             </div>
           </div>
           <div class="room-wrap">
-            <div class="board">
-              <small>ИНТЕРАКТИВТІ ТАҚТА</small>
-              <strong>E = mc²</strong>
-            </div>
+            <div class="board"><small>ИНТЕРАКТИВТІ ТАҚТА</small><strong>E = mc²</strong></div>
             <div class="shelf">
               <small>КІТАП СӨРЕСІ</small>
               <div class="books">
@@ -344,36 +330,22 @@
             <div class="desk-slot d1"></div>
             <div class="desk-slot d2"></div>
             <div class="desk-slot d3"></div>
-
-            <div class="coffee">
-              <small style="color:var(--cyan);font-size:10px;">☕ КОФЕ-АЙМАҚ</small>
-              <div style="font-size:26px;">🛋️☕</div>
-            </div>
-            <div class="lab">
-              <small style="color:var(--cyan);font-size:10px;">● AI ЗЕРТХАНАСЫ</small>
-              <div class="atom">⚛</div>
-            </div>
+            <div class="coffee"><small style="color:var(--cyan);font-size:10px;">☕ КОФЕ-АЙМАҚ</small><div style="font-size:26px;">🛋️☕</div></div>
+            <div class="lab"><small style="color:var(--cyan);font-size:10px;">● AI ЗЕРТХАНАСЫ</small><div class="atom">⚛</div></div>
 
             <div class="worker" id="w-diar" style="left:19%;top:162px;" onclick="pickFromOffice('diar')">
-              <div class="w-head">👑</div>
-              <div class="w-name">Диар</div>
-              <div class="w-role">Бас стратег</div>
+              <div class="w-head">👑</div><div class="w-name">Диар</div><div class="w-role">Бас стратег</div>
             </div>
             <div class="worker" id="w-viktor" style="left:46%;top:212px;" onclick="pickFromOffice('viktor')">
-              <div class="w-head">🎨</div>
-              <div class="w-name">Виктор</div>
-              <div class="w-role">Презентация</div>
+              <div class="w-head">🎨</div><div class="w-name">Виктор</div><div class="w-role">Презентация</div>
             </div>
             <div class="worker" id="w-olzhas" style="left:71%;top:162px;" onclick="pickFromOffice('olzhas')">
-              <div class="w-head">📘</div>
-              <div class="w-name">Олжас</div>
-              <div class="w-role">ҚМЖ • Әдіскер</div>
+              <div class="w-head">📘</div><div class="w-name">Олжас</div><div class="w-role">ҚМЖ • Әдіскер</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 5. Тарих -->
       <section class="view" id="view-history">
         <div class="card">
           <h2 style="font-size:16px;">Тапсырмалар тарихы</h2>
@@ -388,16 +360,43 @@
 
   <script>
     const AGENTS = {
-      diar: { name: "Диар", system: "Сен Диарсың — бас стратег және зерттеуші. Берілген тақырып бойынша нақты деректермен, формулалармен, мысалдармен және толық түсіндірмемен қазақ тілінде жауап бер." },
-      viktor: { name: "Виктор", system: "Сен Викторсың — презентация маманы. Берілген тақырып бойынша 8-10 слайдтан тұратын толық презентация құра: әр слайдтың тақырыбы, нақты мәтіні және визуалды схема ұсынысы болсын." },
-      olzhas: { name: "Олжас", system: "Сен Олжассың — әдіскер. ҚР стандартына сай толық ҚМЖ (бөлім, мақсат, критерий, сабақ кезеңдері, нақты тапсырмалар, дескрипторлар) жаз." }
+      diar: { name: "Диар", system: "Сен Диарсың — бас стратег және зерттеуші. Нақты формула, өлшем бірлік, мысал және толық талдаумен қазақ тілінде жауап бер." },
+      viktor: { name: "Виктор", system: "Сен Викторсың — презентация және интерактивті ойын маманы. Формат талаптарын қатаң сақтап жаз." },
+      olzhas: { name: "Олжас", system: "Сен Олжассың — әдіскер. ҚР стандартына сай ҚМЖ және тест материалдарын нақты құрылыммен жаз." }
+    };
+
+    const TYPE_AGENT = {
+      "ҚМЖ": "olzhas",
+      "Презентация": "viktor",
+      "Есептер": "diar",
+      "Зертхана": "diar",
+      "Тест": "olzhas",
+      "Ойын / Квест": "viktor"
+    };
+
+    const TYPE_FORMATS = {
+      "ҚМЖ": `Формат: ҚР стандартына сай ҚМЖ (Word/.doc үшін).
+Бөлімдері: 1. Жалпы мәлімет, 2. Оқу және сабақ мақсаты, 3. Бағалау критерийлері, 4. Сабақ барысы (уақыт, мұғалім/оқушы әрекеті), 5. Тапсырмалар мен дескрипторлар, 6. Үй жұмысы.`,
+
+      "Презентация": `Формат: PowerPoint (.pptx) үшін дайын 8 слайд.
+Әр слайдты дәл осылай бөл:
+---
+СЛАЙД 1: Тақырыбы
+- Қысқа тезис 1
+- Қысқа тезис 2
+- Формула немесе мысал (бар болса)
+---`,
+
+      "Есептер": `Формат: Деңгейлік есептер (A, B, C). Әр есепте: Берілгені, Формуласы, Шешуі, Жауабы.`,
+      "Зертхана": `Формат: Зертханалық жұмыс. Тақырыбы, Мақсаты, Құрал-жабдықтар, Қауіпсіздік, Барысы, Кесте, Қорытынды.`,
+      "Тест": `Формат: 10 тест сұрағы (A, B, C, D) және соңында жауап кілті.`,
+      "Ойын / Квест": `Формат: Сабақ ойыны/квесті. Ереже, раундтар, сұрақтар, ұпай.`
     };
 
     let selectedType = "ҚМЖ";
     let lastResult = "";
     const historyList = [];
 
-    // Tabs
     const tabNames = {
       dash: "Басты панель", tasks: "AI тапсырмалар",
       agents: "Агенттер", office: "2D AI офисі", history: "Тапсырмалар тарихы"
@@ -409,16 +408,19 @@
     }
     document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => openTab(b.dataset.tab));
 
-    // Type chips
+    const agentSelect = document.getElementById("agentSelect");
+    agentSelect.value = TYPE_AGENT[selectedType];
+
     document.querySelectorAll(".chip").forEach(c => {
       c.onclick = () => {
         document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
         c.classList.add("active");
         selectedType = c.dataset.type;
+        if (TYPE_AGENT[selectedType]) agentSelect.value = TYPE_AGENT[selectedType];
+        document.getElementById("outMeta").textContent = `Орындаушы: ${AGENTS[agentSelect.value].name} • Түрі: ${selectedType}`;
       };
     });
 
-    // 2D Office movement
     function moveWorkers(zone) {
       const pos = {
         desk:   { diar: ["19%","162px"], viktor: ["46%","212px"], olzhas: ["71%","162px"] },
@@ -432,16 +434,23 @@
       });
     }
     function pickFromOffice(agent) {
-      document.getElementById("agentSelect").value = agent;
+      agentSelect.value = agent;
       openTab("tasks");
     }
 
-    // Run task via /api/chat
     document.getElementById("runBtn").onclick = async () => {
-      const agent = document.getElementById("agentSelect").value;
+      const agent = agentSelect.value;
       const title = document.getElementById("taskTitle").value.trim() || selectedType;
       const desc = document.getElementById("taskDesc").value.trim();
-      const prompt = `Тапсырма түрі: ${selectedType}\nТақырып: ${title}\nҚосымша талаптар: ${desc || "Толық, нақты, формулалары мен мысалдары бар материал дайында."}`;
+      const formatGuide = TYPE_FORMATS[selectedType] || "";
+
+      const prompt = [
+        `Тапсырма түрі: ${selectedType}`,
+        `Тақырып: ${title}`,
+        `Қосымша талаптар (сынып/пән/тіл): ${desc || "Көрсетілмеген — тақырыпқа сай нақтыла."}`,
+        formatGuide,
+        "Ескерту: Кіріспе сөзді 2-3 сөйлемнен асырма, берілген форматты қатаң сақта."
+      ].join("\n\n");
 
       const status = document.getElementById("outStatus");
       const outBox = document.getElementById("outputBox");
@@ -472,6 +481,32 @@
       }
     };
 
+    function downloadPptx(title, text) {
+      if (!window.PptxGenJS) return alert("PptxGenJS жүктелмеді.");
+      const pptx = new PptxGenJS();
+      pptx.layout = "LAYOUT_16x9";
+
+      const blocks = text.split(/\n---+\n/g).map(b => b.trim()).filter(Boolean);
+      (blocks.length ? blocks : [text]).forEach((block, idx) => {
+        const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
+        const heading = lines[0] || `${title} — Слайд ${idx + 1}`;
+        const body = lines.slice(1).join("\n");
+
+        const slide = pptx.addSlide();
+        slide.background = { color: "071324" };
+        slide.addText(heading, {
+          x: 0.6, y: 0.5, w: 12.1, h: 0.9,
+          fontSize: 26, bold: true, color: "22D3EE", fontFace: "Arial"
+        });
+        slide.addText(body, {
+          x: 0.6, y: 1.6, w: 12.1, h: 5.1,
+          fontSize: 16, color: "E6F1FF", fontFace: "Arial", valign: "top"
+        });
+      });
+
+      pptx.writeFile({ fileName: "diar-presentation.pptx" });
+    }
+
     document.getElementById("copyBtn").onclick = () => {
       if (!lastResult) return;
       navigator.clipboard.writeText(lastResult);
@@ -487,52 +522,11 @@
       a.download = "diar-ai-office.doc";
       a.click();
     };
+    document.getElementById("pptxBtn").onclick = () => {
+      if (!lastResult) return alert("Алдымен тапсырманы орындатыңыз.");
+      const title = document.getElementById("taskTitle").value.trim() || "Презентация";
+      downloadPptx(title, lastResult);
+    };
   </script>
 </body>
 </html>
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>const TYPE_FORMATS = {
-  "ҚМЖ": `Формат: ҚР стандартына сай ҚМЖ (Word/.doc үшін).
-Бөлімдері: 1. Жалпы мәлімет, 2. Оқу және сабақ мақсаты, 3. Бағалау критерийлері, 4. Сабақ барысы (уақыт, мұғалім/оқушы әрекеті), 5. Тапсырмалар мен дескрипторлар, 6. Үй жұмысы.`,
-
-  "Презентация": `Формат: PowerPoint (.pptx) үшін дайын 8 слайд.
-Әр слайдты дәл осылай бөл:
----
-СЛАЙД 1: Тақырыбы
-- Қысқа тезис 1
-- Қысқа тезис 2
-- Формула немесе мысал (бар болса)
----`,
-
-  "Есептер": `Формат: Деңгейлік есептер (A, B, C). Әр есепте: Берілгені, Формуласы, Шешуі, Жауабы.`,
-  "Зертхана": `Формат: Зертханалық жұмыс. Тақырыбы, Мақсаты, Құрал-жабдықтар, Қауіпсіздік, Барысы, Кесте, Қорытынды.`,
-  "Тест": `Формат: 10 тест сұрағы (A, B, C, D) және соңында жауап кілті.`,
-  "Ойын / Квест": `Формат: Сабақ ойыны/квесті. Ереже, раундтар, сұрақтар, ұпай.`
-};function downloadPptx(title, text) {
-  if (!window.PptxGenJS) return alert("PptxGenJS жүктелмеді.");
-  const pptx = new PptxGenJS();
-  pptx.layout = "LAYOUT_16x9";
-
-  const blocks = text
-    .split(/\n---+\n/g)
-    .map(b => b.trim())
-    .filter(Boolean);
-
-  (blocks.length ? blocks : [text]).forEach((block, idx) => {
-    const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
-    const heading = lines[0] || `${title} — Слайд ${idx + 1}`;
-    const body = lines.slice(1).join("\n");
-
-    const slide = pptx.addSlide();
-    slide.background = { color: "071324" };
-    slide.addText(heading, {
-      x: 0.6, y: 0.5, w: 12.1, h: 0.9,
-      fontSize: 26, bold: true, color: "22D3EE", fontFace: "Arial"
-    });
-    slide.addText(body, {
-      x: 0.6, y: 1.6, w: 12.1, h: 5.1,
-      fontSize: 16, color: "E6F1FF", fontFace: "Arial", valign: "top"
-    });
-  });
-
-  pptx.writeFile({ fileName: "diar-presentation.pptx" });
-}
