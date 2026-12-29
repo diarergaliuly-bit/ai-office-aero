@@ -285,7 +285,7 @@
               </div>
               <span class="status-pill" id="outStatus">Дайын</span>
             </div>
-            <div class="output-box" id="outputBox">Сол жақтан тапсырма түрін таңдап, тақырыпты жазыңыз. Жүйе /api/chat арқылы форматқа сай материал дайындайды.</div>
+            <div class="output-box" id="outputBox">Сол жақтан тапсырма түрін таңдап, тақырыпты жазыңыз. Жүйе /api/chat арқылы форматқа сай таза материал дайындайды.</div>
             <div class="out-actions">
               <button class="btn btn-green" id="copyBtn">📋 Көшіру</button>
               <button class="btn btn-dark" id="docBtn">📄 Word (.doc)</button>
@@ -360,9 +360,9 @@
 
   <script>
     const AGENTS = {
-      diar: { name: "Диар", system: "Сен Диарсың — бас стратег және зерттеуші. Нақты формула, өлшем бірлік, мысал және толық талдаумен қазақ тілінде жауап бер." },
-      viktor: { name: "Виктор", system: "Сен Викторсың — презентация және интерактивті ойын маманы. Формат талаптарын қатаң сақтап жаз." },
-      olzhas: { name: "Олжас", system: "Сен Олжассың — әдіскер. ҚР стандартына сай ҚМЖ және тест материалдарын нақты құрылыммен жаз." }
+      diar: { name: "Диар", system: "Сен Диарсың — бас стратег және зерттеуші. Нақты формула, өлшем бірлік, мысал және толық талдаумен қазақ тілінде жауап бер. Markdown белгілерін (#, *, **, ---) және $ формула жақтауларын қолданба." },
+      viktor: { name: "Виктор", system: "Сен Викторсың — презентация және интерактивті ойын маманы. Формат талаптарын қатаң сақтап жаз. Markdown белгілерін (#, *, **) және $ жақтауларын қолданба." },
+      olzhas: { name: "Олжас", system: "Сен Олжассың — әдіскер. ҚР стандартына сай ҚМЖ және тест материалдарын нақты құрылыммен жаз. Markdown белгілерін (#, *, **, ---) және $ жақтауларын қолданба." }
     };
 
     const TYPE_AGENT = {
@@ -380,12 +380,10 @@
 
       "Презентация": `Формат: PowerPoint (.pptx) үшін дайын 8 слайд.
 Әр слайдты дәл осылай бөл:
----
-СЛАЙД 1: Тақырыбы
+=== СЛАЙД 1: Тақырыбы ===
 - Қысқа тезис 1
 - Қысқа тезис 2
-- Формула немесе мысал (бар болса)
----`,
+- Формула немесе мысал (бар болса)`,
 
       "Есептер": `Формат: Деңгейлік есептер (A, B, C). Әр есепте: Берілгені, Формуласы, Шешуі, Жауабы.`,
       "Зертхана": `Формат: Зертханалық жұмыс. Тақырыбы, Мақсаты, Құрал-жабдықтар, Қауіпсіздік, Барысы, Кесте, Қорытынды.`,
@@ -396,6 +394,24 @@
     let selectedType = "ҚМЖ";
     let lastResult = "";
     const historyList = [];
+
+    function cleanOutputText(raw) {
+      if (!raw) return "";
+      let text = String(raw).replace(/\r\n/g, "\n");
+      text = text.replace(/```[a-zA-Z]*\n?/g, "").replace(/```/g, "");
+      text = text.replace(/^\s*#{1,6}\s*/gm, "");
+      text = text.replace(/\*\*(.*?)\*\*/g, "$1");
+      text = text.replace(/__(.*?)__/g, "$1");
+      text = text.replace(/(?<!\*)\*(?!\*)/g, "");
+      text = text.replace(/^\s*[-*•]{1,3}\s+/gm, "• ");
+      text = text.replace(/^\s*-{3,}\s*$/gm, "");
+      text = text.replace(/\$\^\{?\\circ\}?\$/g, "°");
+      text = text.replace(/\$([^$\n]+)\$/g, "$1");
+      text = text.replace(/\\text\{([^}]+)\}/g, "$1");
+      text = text.replace(/\\mathrm\{([^}]+)\}/g, "$1");
+      text = text.replace(/\n{3,}/g, "\n\n");
+      return text.trim();
+    }
 
     const tabNames = {
       dash: "Басты панель", tasks: "AI тапсырмалар",
@@ -449,7 +465,7 @@
         `Тақырып: ${title}`,
         `Қосымша талаптар (сынып/пән/тіл): ${desc || "Көрсетілмеген — тақырыпқа сай нақтыла."}`,
         formatGuide,
-        "Ескерту: Кіріспе сөзді 2-3 сөйлемнен асырма, берілген форматты қатаң сақта."
+        "Ескерту: Кіріспе сөзді 2-3 сөйлемнен асырма, берілген форматты қатаң сақта. Ешқандай хештег (#), жұлдызша (*), сызықша-бөлгіш (---) және $ таңбаларын қолданба."
       ].join("\n\n");
 
       const status = document.getElementById("outStatus");
@@ -467,7 +483,8 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "API қатесі: " + res.status);
-        lastResult = data.reply || data.text || data.result || data.content || JSON.stringify(data);
+        const rawReply = data.reply || data.text || data.result || data.content || JSON.stringify(data);
+        lastResult = cleanOutputText(rawReply);
         outBox.textContent = lastResult;
         status.textContent = "Дайын";
 
@@ -486,8 +503,13 @@
       const pptx = new PptxGenJS();
       pptx.layout = "LAYOUT_16x9";
 
-      const blocks = text.split(/\n---+\n/g).map(b => b.trim()).filter(Boolean);
-      (blocks.length ? blocks : [text]).forEach((block, idx) => {
+      const cleanText = cleanOutputText(text);
+      const blocks = cleanText
+        .split(/(?====\s*СЛАЙД|\n===+|\n---+\n)/gi)
+        .map(b => b.replace(/^===+|===+$/g, "").trim())
+        .filter(Boolean);
+
+      (blocks.length ? blocks : [cleanText]).forEach((block, idx) => {
         const lines = block.split("\n").map(l => l.trim()).filter(Boolean);
         const heading = lines[0] || `${title} — Слайд ${idx + 1}`;
         const body = lines.slice(1).join("\n");
@@ -509,13 +531,14 @@
 
     document.getElementById("copyBtn").onclick = () => {
       if (!lastResult) return;
-      navigator.clipboard.writeText(lastResult);
-      alert("Мәтін көшірілді!");
+      navigator.clipboard.writeText(cleanOutputText(lastResult));
+      alert("Мәтін таза күйде көшірілді!");
     };
     document.getElementById("printBtn").onclick = () => window.print();
     document.getElementById("docBtn").onclick = () => {
       if (!lastResult) return alert("Алдымен тапсырманы орындатыңыз.");
-      const html = `<html xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;">${lastResult.replace(/\n/g,"<br>")}</body></html>`;
+      const cleaned = cleanOutputText(lastResult).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const html = `<html xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'></head><body style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;">${cleaned.replace(/\n/g,"<br>")}</body></html>`;
       const blob = new Blob(["\ufeff", html], { type: "application/msword" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
