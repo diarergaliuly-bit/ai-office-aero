@@ -1,69 +1,72 @@
- export default async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "GEMINI_API_KEY орнатылмаған" });
+    return res.status(500).json({ error: "GEMINI_API_KEY не настроен в Vercel" });
   }
 
-  try {
-    const { system, message, prompt, agent } = req.body || {};
-    const userText = (message || prompt || "").trim();
-    if (!userText) {
-      return res.status(400).json({ error: "Тапсырма мәтіні бос" });
-    }
+  const { agent, system, message, prompt } = req.body || {};
+  const userText = String(message || prompt || "").trim();
+  if (!userText) {
+    return res.status(400).json({ error: "Пустой запрос" });
+  }
 
-    const models = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
-    const payload = {
-      systemInstruction: {
-        parts: [
-          {
-            text:
-              system ||
-              `Сен «Диардың AI Офисі» агентісің (${agent || "olzhas"}). Нақты әрі толық жауап бер.`
-          }
-        ]
-      },
-      contents: [{ role: "user", parts: [{ text: userText }] }]
-    };
+  const models = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash"
+  ];
 
-    let lastError = "Gemini API қатесі";
-    let lastStatus = 503;
-
-    for (const model of models) {
-      const endpoint =
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=` +
-        encodeURIComponent(apiKey);
-
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const r = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await r.json();
-
-        if (r.ok) {
-          const parts = data?.candidates?.[0]?.content?.parts || [];
-          const reply = parts.map((p) => p.text || "").join("").trim();
-          return res.status(200).json({ reply: reply || "Жауап бос қайтты." });
-        }
-
-        lastStatus = r.status;
-        lastError = data?.error?.message || lastError;
-
-        if (r.status === 503 || r.status === 429) {
-          await new Promise((resolve) => setTimeout(resolve, 900 * (attempt + 1)));
-          continue;
-        }
-        break;
+  const payload = {
+    systemInstruction: system
+      ? { parts: [{ text: String(system) }] }
+      : undefined,
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: userText }]
       }
-    }
+    ]
+  };
 
-    return res.status(lastStatus).json({ error: lastError });
-  } catch (err) {
-    return res.status(500).json({ error: err.message || "Сервер қатесі" });
+  const errors = [];
+
+  for (const model of models) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await r.json();
+      if (!r.ok) {
+        errors.push(`${model}: ${data?.error?.message || r.status}`);
+        continue;
+      }
+
+      const reply =
+        data?.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text || "")
+          .join("")
+          .trim() || "";
+
+      if (!reply) {
+        errors.push(`${model}: пустой ответ`);
+        continue;
+      }
+
+      return res.status(200).json({ reply, model, agent: agent || "diar" });
+    } catch (e) {
+      errors.push(`${model}: ${e.message}`);
+    }
   }
+
+  return res.status(502).json({
+    error: `Все модели недоступны: ${errors.join(" | ")}`
+  });
 }
