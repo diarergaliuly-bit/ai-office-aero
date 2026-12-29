@@ -425,7 +425,7 @@
             </div>
 
             <label>Тапсырма атауы</label>
-            <input id="taskTitle" placeholder="Мысалы: Су ресурстарын сақтау" />
+            <input id="taskTitle" placeholder="Мысалы: Табиғатты қорғау" />
 
             <label>Орындаушы AI маман</label>
             <select id="agentSelect">
@@ -857,6 +857,23 @@
       }
     }
 
+    async function fetchUniqueSlideImage(baseTitle, subTopic, usedSet) {
+      const queries = [
+        `${subTopic} nature`,
+        `${baseTitle} ${subTopic}`,
+        `${baseTitle} photo`,
+        "environment conservation"
+      ];
+      for (const q of queries) {
+        const img = await fetchWebImage(q);
+        if (img && !usedSet.has(img)) {
+          usedSet.add(img);
+          return img;
+        }
+      }
+      return null;
+    }
+
     async function downloadPptx(title, text) {
       if (!window.PptxGenJS) return alert("PptxGenJS жүктелмеді.");
       const btn = document.getElementById("pptxBtn");
@@ -872,47 +889,47 @@
         const rawBlocks = clean.split(/(?=Слайд\s+\d+\s*:)/gi).map(b => b.trim()).filter(Boolean);
         const blocks = rawBlocks.length > 1 && !/^Слайд\s+1\s*:/i.test(rawBlocks[0]) ? rawBlocks.slice(1) : rawBlocks;
         const list = blocks.length ? blocks : [clean];
-        const mainImg = await fetchWebImage(title);
+        const usedImages = new Set();
 
         for (let idx = 0; idx < list.length; idx++) {
           const lines = list[idx].split("\n").map(l => cleanOutputText(l)).filter(Boolean);
           const rawTitle = lines[0] || `${title} — Слайд ${idx + 1}`;
           const heading = rawTitle.replace(/^Слайд\s+\d+\s*:\s*/i, `Слайд ${idx + 1}: `);
           const subTopic = rawTitle.replace(/^Слайд\s+\d+\s*:\s*/i, "").trim();
-          const body = lines.slice(1).join("\n");
-          const slideImg = (await fetchWebImage(subTopic)) || mainImg;
+          const body = lines.slice(1).slice(0, 4).join("\n");
+          const slideImg = await fetchUniqueSlideImage(title, subTopic, usedImages);
 
           const slide = pptx.addSlide();
           slide.background = { color: "06101F" };
           slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 0.14, h: 7.5, fill: { color: "22D3EE" } });
           slide.addText(heading, {
-            x: 0.55, y: 0.35, w: 12.2, h: 0.72,
-            fontSize: 22, bold: true, color: "22D3EE", fontFace: "Times New Roman", wrap: true
+            x: 0.55, y: 0.35, w: 12.2, h: 0.7,
+            fontSize: 21, bold: true, color: "22D3EE", fontFace: "Times New Roman", wrap: true
           });
-          slide.addShape(pptx.ShapeType.line, { x: 0.55, y: 1.15, w: 12.2, h: 0, line: { color: "1E4E79", width: 1.2 } });
+          slide.addShape(pptx.ShapeType.line, { x: 0.55, y: 1.12, w: 12.2, h: 0, line: { color: "1E4E79", width: 1.2 } });
 
           slide.addShape(pptx.ShapeType.roundRect, {
-            x: 0.55, y: 1.42, w: 7.15, h: 5.2,
+            x: 0.55, y: 1.55, w: 5.8, h: 3.9,
             fill: { color: "0C1F38" }, line: { color: "1E3A5F", width: 1 }, rectRadius: 0.1
           });
           slide.addText(body, {
-            x: 0.8, y: 1.65, w: 6.65, h: 4.75,
-            fontSize: 12, color: "E8F2FF", fontFace: "Times New Roman", valign: "top", wrap: true, lineSpacingMultiple: 1.25
+            x: 0.8, y: 1.78, w: 5.3, h: 3.45,
+            fontSize: 11.5, color: "E8F2FF", fontFace: "Times New Roman", valign: "top", wrap: true, lineSpacingMultiple: 1.15
           });
 
           slide.addShape(pptx.ShapeType.roundRect, {
-            x: 8.0, y: 1.42, w: 4.78, h: 3.45,
+            x: 6.65, y: 1.55, w: 6.1, h: 4.3,
             fill: { color: "0B223F" }, line: { color: "22D3EE", width: 1.2 }, rectRadius: 0.1
           });
 
           if (slideImg) {
             slide.addImage({
-              data: slideImg, x: 8.12, y: 1.54, w: 4.54, h: 3.21,
-              sizing: { type: "cover", w: 4.54, h: 3.21 }
+              data: slideImg, x: 6.78, y: 1.68, w: 5.84, h: 4.04,
+              sizing: { type: "cover", w: 5.84, h: 4.04 }
             });
           } else {
             slide.addText(subTopic || title, {
-              x: 8.2, y: 2.3, w: 4.38, h: 1.6,
+              x: 6.9, y: 2.8, w: 5.6, h: 1.6,
               fontSize: 16, bold: true, color: "7DD3FC", fontFace: "Times New Roman", align: "center", valign: "middle", wrap: true
             });
           }
