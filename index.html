@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
@@ -94,6 +94,34 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
+    /* Agent ID Cards */
+    .id-card {
+      background: linear-gradient(160deg, #0f2544 0%, #09172b 100%);
+      border: 1.5px solid #245182;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .id-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+    .id-photo {
+      width: 74px; height: 74px; border-radius: 14px;
+      border: 1.5px solid rgba(34,211,238,0.45);
+      background: #e9e2d5;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .id-badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      background: var(--cyan-soft); color: var(--cyan); margin-bottom: 4px;
+    }
+    .id-role { font-size: 12px; color: #bae6fd; margin: 2px 0 6px; font-weight: 600; }
+    .id-goal { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 16px; }
     .chip {
       padding: 6px 11px; border-radius: 8px; font-size: 12px; cursor: pointer;
@@ -135,57 +163,72 @@
       padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* 3D E-Office */
+    /* 3D E-Office with realistic beige/white office walls & tile floor */
     .office-head {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
     }
     .room-3d {
       position: relative;
-      height: 550px;
+      height: 555px;
       border-radius: 20px;
       overflow: hidden;
-      border: 1px solid #1e4675;
-      background: linear-gradient(180deg, #07162b 0%, #0a1f3b 42%, #061222 100%);
+      border: 2px solid #cbbda7;
+      background: linear-gradient(180deg, #efe7d8 0%, #e4d8c3 58%, #d6c7ae 100%);
       perspective: 1100px;
-      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 0 70px rgba(60, 45, 25, 0.22);
+      color: #1e293b;
+    }
+    .windows-row {
+      position: absolute; left: 130px; right: 230px; top: 18px; height: 92px;
+      display: flex; gap: 16px; z-index: 1;
+    }
+    .office-window {
+      flex: 1; border-radius: 10px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 75%, #bae6fd 100%);
+      border: 3px solid #f8fafc;
+      box-shadow: inset 0 0 18px rgba(255,255,255,0.9), 0 6px 14px rgba(30,41,59,0.12);
+      position: relative;
+    }
+    .office-window::after {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #cbd5e1;
     }
     .floor-3d {
       position: absolute;
-      left: -6%; right: -6%; bottom: -18%; height: 64%;
+      left: -6%; right: -6%; bottom: -18%; height: 63%;
       transform: rotateX(42deg);
       transform-origin: bottom center;
       background:
-        repeating-linear-gradient(90deg, rgba(34,211,238,0.08) 0 1px, transparent 1px 78px),
-        repeating-linear-gradient(0deg, rgba(56,189,248,0.07) 0 1px, transparent 1px 54px),
-        linear-gradient(180deg, #0b223f 0%, #071528 100%);
-      border-top: 2px solid rgba(34,211,238,0.35);
+        repeating-linear-gradient(90deg, rgba(120,105,86,0.22) 0 1px, transparent 1px 76px),
+        repeating-linear-gradient(0deg, rgba(120,105,86,0.18) 0 1px, transparent 1px 52px),
+        linear-gradient(180deg, #f3ede2 0%, #e5dccb 100%);
+      border-top: 3px solid #b6a68d;
     }
 
     .board-3d {
       position: absolute; left: 50%; top: 18px; transform: translateX(-50%) translateZ(10px);
-      width: 340px; height: 84px; border-radius: 12px;
+      width: 330px; height: 84px; border-radius: 12px;
       background: linear-gradient(180deg, #0c2746, #07172b);
-      border: 2px solid #22d3ee;
-      box-shadow: 0 14px 30px rgba(0,0,0,0.5), 0 0 22px rgba(34,211,238,0.18);
+      border: 2.5px solid #e2e8f0;
+      box-shadow: 0 12px 24px rgba(15,23,42,0.28);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      z-index: 2;
+      z-index: 2; color: #f8fafc;
     }
     .board-3d small { font-size: 10px; color: var(--cyan); letter-spacing: 0.09em; }
-    .board-3d strong { font-size: 16px; margin-top: 4px; color: #f0f9ff; }
+    .board-3d strong { font-size: 16px; margin-top: 4px; color: #f8fafc; }
 
     .shelf-3d {
-      position: absolute; right: 26px; top: 18px; width: 176px; height: 92px;
-      border-radius: 10px; background: #0b203a; border: 1px solid #29598a;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.45); padding: 10px; z-index: 2;
+      position: absolute; right: 24px; top: 18px; width: 176px; height: 92px;
+      border-radius: 10px; background: #fffaf0; border: 1.5px solid #c4b59d;
+      box-shadow: 0 10px 20px rgba(30,41,59,0.18); padding: 10px; z-index: 2;
     }
-    .shelf-3d small { display: block; font-size: 10px; color: var(--muted); text-align: center; margin-bottom: 8px; }
-    .shelf-row { display: flex; gap: 4px; align-items: flex-end; height: 48px; border-bottom: 4px solid #3b6ea5; padding-bottom: 2px; }
+    .shelf-3d small { display: block; font-size: 10px; color: #475569; text-align: center; margin-bottom: 8px; font-weight: 700; }
+    .shelf-row { display: flex; gap: 4px; align-items: flex-end; height: 48px; border-bottom: 4px solid #8b6f4e; padding-bottom: 2px; }
     .shelf-row i { display: block; width: 11px; border-radius: 2px 2px 0 0; }
 
     .plant-3d {
-      position: absolute; left: 26px; top: 34px; width: 84px; height: 114px; z-index: 3;
-      filter: drop-shadow(0 12px 16px rgba(0,0,0,0.5));
+      position: absolute; left: 24px; top: 28px; width: 84px; height: 114px; z-index: 3;
+      filter: drop-shadow(0 10px 14px rgba(30,41,59,0.22));
     }
 
     .coffee-station {
@@ -193,19 +236,19 @@
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
     }
     .steam {
-      font-size: 13px; color: #bae6fd; letter-spacing: 3px;
+      font-size: 13px; color: #475569; letter-spacing: 3px;
       animation: steamUp 2.2s ease-in-out infinite;
     }
     @keyframes steamUp {
-      0% { opacity: 0.2; transform: translateY(4px); }
+      0% { opacity: 0.25; transform: translateY(4px); }
       50% { opacity: 0.9; transform: translateY(-6px); }
-      100% { opacity: 0.2; transform: translateY(4px); }
+      100% { opacity: 0.25; transform: translateY(4px); }
     }
     .coffee-machine-body {
       width: 82px; height: 102px; border-radius: 12px 12px 6px 6px;
       background: linear-gradient(135deg, #334155 0%, #0f172a 65%, #1e293b 100%);
       border: 1.5px solid #38bdf8;
-      box-shadow: 8px 12px 24px rgba(0,0,0,0.6), inset 0 0 12px rgba(56,189,248,0.2);
+      box-shadow: 6px 10px 20px rgba(15,23,42,0.32);
       position: relative; padding: 8px;
     }
     .coffee-led {
@@ -218,53 +261,45 @@
       width: 24px; height: 20px; border-radius: 0 0 7px 7px; background: #f8fafc;
       border-top: 3px solid #92400e;
     }
-    .coffee-menu {
-      margin-top: 6px; width: 100%; display: flex; flex-direction: column; gap: 4px;
-    }
+    .coffee-menu { margin-top: 6px; width: 100%; display: flex; flex-direction: column; gap: 4px; }
     .coffee-btn {
       width: 100%; padding: 4px 6px; border-radius: 7px;
-      background: rgba(8,24,44,0.92); border: 1px solid #1e4675;
+      background: #0f2947; border: 1px solid #1e4675;
       color: var(--cyan); font-size: 9.5px; font-weight: 700; cursor: pointer;
-      transition: 0.15s;
     }
-    .coffee-btn:hover, .coffee-btn.active {
-      background: var(--cyan-soft); border-color: var(--cyan); color: #f0f9ff;
-    }
+    .coffee-btn:hover, .coffee-btn.active { background: #0284c7; color: #ffffff; }
 
-    .lounge-3d {
-      position: absolute; left: 174px; bottom: 22px; width: 215px; height: 112px; z-index: 3;
-    }
+    .lounge-3d { position: absolute; left: 174px; bottom: 22px; width: 215px; height: 112px; z-index: 3; }
     .sofa-back {
       height: 46px; border-radius: 14px 14px 4px 4px;
-      background: linear-gradient(180deg, #1d4ed8, #1e3a8a);
-      border: 1.5px solid #60a5fa;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.45);
-      display: flex; align-items: center; justify-content: center; font-size: 11px; color: #dbeafe;
+      background: linear-gradient(180deg, #475569, #334155);
+      border: 1.5px solid #94a3b8;
+      box-shadow: 0 8px 16px rgba(15,23,42,0.22);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; color: #f8fafc;
     }
     .sofa-seat {
       height: 26px; margin-top: -4px; border-radius: 8px;
-      background: linear-gradient(180deg, #2563eb, #172554);
-      border: 1px solid #93c5fd;
+      background: linear-gradient(180deg, #64748b, #334155);
+      border: 1px solid #cbd5e1;
     }
     .table-3d {
       width: 120px; height: 24px; margin: 10px auto 0; border-radius: 8px;
-      background: #0f2947; border: 1px solid #22d3ee;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-      display: flex; align-items: center; justify-content: center; font-size: 10px; color: #7dd3fc;
+      background: #fffaf0; border: 1.5px solid #b6a68d;
+      display: flex; align-items: center; justify-content: center; font-size: 10px; color: #334155; font-weight: 600;
     }
 
     .studio-3d {
       position: absolute; right: 24px; bottom: 22px; width: 170px; height: 132px;
-      border-radius: 14px; background: rgba(11, 30, 56, 0.9); border: 1px solid #34d399;
-      box-shadow: 0 14px 26px rgba(0,0,0,0.5); padding: 10px; text-align: center; z-index: 3;
+      border-radius: 14px; background: #fffaf0; border: 1.5px solid #b6a68d;
+      box-shadow: 0 10px 20px rgba(15,23,42,0.2); padding: 10px; text-align: center; z-index: 3;
     }
-    .studio-3d small { font-size: 10px; color: #34d399; font-weight: 700; }
+    .studio-3d small { font-size: 10px; color: #0f766e; font-weight: 700; }
     .canvas-screen {
       margin-top: 8px; height: 74px; border-radius: 8px;
-      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(34,211,238,0.18));
-      border: 1px solid rgba(52,211,153,0.5);
+      background: linear-gradient(135deg, #0f2947, #164e63);
+      border: 1px solid #22d3ee;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 11px; color: #d1fae5;
+      font-size: 11px; color: #e0f2fe;
     }
 
     .desk-3d {
@@ -277,23 +312,21 @@
     .pc-monitor {
       width: 68px; height: 42px; border-radius: 6px;
       background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
-      border: 2px solid #cbd5e1;
-      box-shadow: 0 0 14px rgba(34,211,238,0.35);
+      border: 2px solid #334155;
+      box-shadow: 0 6px 14px rgba(15,23,42,0.25);
       display: flex; align-items: center; justify-content: center;
       font-size: 9px; color: #f8fafc; font-weight: 700;
     }
-    .pc-stand { width: 14px; height: 6px; background: #64748b; }
+    .pc-stand { width: 14px; height: 6px; background: #475569; }
     .desk-top {
       width: 100%; height: 34px; border-radius: 8px 8px 14px 14px;
-      background: linear-gradient(180deg, #1e3a5f, #0f233d);
-      border: 1.5px solid #38bdf8;
-      box-shadow: 0 12px 22px rgba(0,0,0,0.55);
+      background: linear-gradient(180deg, #c29b70, #9a744d);
+      border: 1.5px solid #e7d5be;
+      box-shadow: 0 10px 18px rgba(15,23,42,0.25);
       display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
-      font-size: 10px; color: #bae6fd;
+      font-size: 10px; color: #fffbeb; font-weight: 600;
     }
-    .pc-tower {
-      width: 14px; height: 22px; border-radius: 3px; background: #091526; border: 1px solid #22d3ee;
-    }
+    .pc-tower { width: 14px; height: 22px; border-radius: 3px; background: #0f172a; border: 1px solid #38bdf8; }
 
     .person {
       position: absolute; width: 92px; display: flex; flex-direction: column; align-items: center;
@@ -302,62 +335,37 @@
     .bubble {
       background: #0f2947; border: 1px solid var(--cyan); color: #e0f2fe;
       font-size: 10px; padding: 3px 8px; border-radius: 999px; margin-bottom: 4px;
-      white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.3);
     }
-    .avatar-svg { width: 50px; height: 66px; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.55)); }
+    .avatar-svg { width: 50px; height: 66px; filter: drop-shadow(0 6px 10px rgba(15,23,42,0.32)); }
     .person.walking .leg-l { animation: stepL 0.35s ease-in-out infinite alternate; transform-origin: 20px 46px; }
     .person.walking .leg-r { animation: stepR 0.35s ease-in-out infinite alternate; transform-origin: 30px 46px; }
     @keyframes stepL { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
     @keyframes stepR { from { transform: rotate(18deg); } to { transform: rotate(-18deg); } }
     .person-tag {
       margin-top: 2px; padding: 2px 10px; border-radius: 999px;
-      background: #08182c; border: 1px solid var(--cyan); font-size: 11px; font-weight: 700;
+      background: #08182c; border: 1px solid var(--cyan); font-size: 11px; font-weight: 700; color: #f8fafc;
     }
     .coffee-mug {
-      position: absolute;
-      right: -8px;
-      top: 42px;
-      width: 14px;
-      height: 12px;
-      border-radius: 2px 2px 5px 5px;
-      background: #f8fafc;
-      border: 1.5px solid #0f172a;
-      border-top: 4px solid #fef3c7;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(3px) scale(0.85);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      pointer-events: none;
+      position: absolute; right: -8px; top: 42px; width: 14px; height: 12px;
+      border-radius: 2px 2px 5px 5px; background: #f8fafc; border: 1.5px solid #0f172a;
+      border-top: 4px solid #fef3c7; opacity: 0; transform: translateY(3px) scale(0.85);
+      transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none;
     }
     .coffee-mug::after {
-      content: "";
-      position: absolute;
-      right: -4px;
-      top: 1px;
-      width: 4px;
-      height: 6px;
-      border: 1.5px solid #f8fafc;
-      border-left: none;
-      border-radius: 0 4px 4px 0;
+      content: ""; position: absolute; right: -4px; top: 1px; width: 4px; height: 6px;
+      border: 1.5px solid #f8fafc; border-left: none; border-radius: 0 4px 4px 0;
     }
-    .person.drinking .coffee-mug {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    .person.drinking .coffee-mug { opacity: 1; transform: translateY(0) scale(1); }
 
     .agent-modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(3, 9, 18, 0.72);
-      backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center;
-      z-index: 100; padding: 16px;
+      position: fixed; inset: 0; background: rgba(3, 9, 18, 0.72); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
     }
     .agent-modal-backdrop.open { display: flex; }
     .agent-modal {
-      width: 100%; max-width: 430px;
-      background: #0c1f38; border: 1.5px solid var(--cyan);
-      border-radius: 18px; padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 28px rgba(34, 211, 238, 0.18);
+      width: 100%; max-width: 430px; background: #0c1f38; border: 1.5px solid var(--cyan);
+      border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
     .agent-modal-top {
       display: flex; justify-content: space-between; align-items: center;
@@ -405,16 +413,16 @@
     <div class="content">
       <section class="view" id="view-dash">
         <div class="grid-3">
-          <div class="card"><h3>3D Үй Офисі</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Әр агентте жеке ДК, бұрышта гүл, диван, тік кофемашина және тақта бар.</p></div>
+          <div class="card"><h3>3D Кеңсе</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Бежевый/ақ кеңсе фоны, терезе, гүл, диван, кофемашина және жеке ДК-лер.</p></div>
           <div class="card"><h3 id="statCount">0 тапсырма</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Осы сессияда орындалған материалдар.</p></div>
-          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">ҚМЖ — Word (12 pt), презентация — фото + схемалы PowerPoint.</p></div>
+          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word (12 pt) және әр слайдқа жеке суретті PowerPoint.</p></div>
         </div>
       </section>
 
       <section class="view active" id="view-tasks">
         <div class="grid-2">
           <div class="card">
-            <h2 style="font-size:16px;">Жаңа тапсырма тағайындау</h2>
+            <h2 style="font-size:16px;">Тапсырма беру</h2>
             <div class="chips" id="typeChips">
               <span class="chip active" data-type="ҚМЖ">ҚМЖ</span>
               <span class="chip" data-type="Есептер">Есептер</span>
@@ -424,31 +432,31 @@
               <span class="chip" data-type="Ойын / Квест">Ойын / Квест</span>
             </div>
 
-            <label>Тапсырма атауы</label>
+            <label>Тақырып</label>
             <input id="taskTitle" placeholder="Мысалы: Табиғатты қорғау" />
 
-            <label>Орындаушы AI маман</label>
+            <label>Орындаушы</label>
             <select id="agentSelect">
               <option value="diar">Диар — Бас стратег және зерттеуші</option>
               <option value="viktor">Виктор — Презентация және дизайн маманы</option>
               <option value="olzhas">Олжас — Әдіскер, ҚМЖ маманы</option>
             </select>
 
-            <label>Тапсырма сипаттамасы</label>
-            <textarea id="taskDesc" placeholder="Сынып, пән және тақырып бойынша нақты талаптар..."></textarea>
+            <label>Қосымша талаптар</label>
+            <textarea id="taskDesc" placeholder="Сынып, пән, слайд саны немесе нақты талаптар..."></textarea>
 
-            <button class="btn btn-cyan" id="runBtn">Тапсырманы орындауға жіберу</button>
+            <button class="btn btn-cyan" id="runBtn">Жіберу</button>
           </div>
 
           <div class="card">
             <div class="out-head">
               <div>
-                <h2 id="outTitle" style="font-size:17px;">Тапсырма нәтижесі</h2>
+                <h2 id="outTitle" style="font-size:17px;">Нәтиже</h2>
                 <p id="outMeta" style="font-size:12px;color:var(--muted);margin-top:4px;">Орындаушы: Олжас • Түрі: ҚМЖ</p>
               </div>
               <span class="status-pill" id="outStatus">Дайын</span>
             </div>
-            <div class="output-box" id="outputBox">Тапсырма беріңіз — нәтиже артық таңбасыз таза күйде шығады.</div>
+            <div class="output-box" id="outputBox">Тақырып пен талапты енгізіп, «Жіберу» батырмасын басыңыз.</div>
             <div class="out-actions">
               <button class="btn btn-green" id="copyBtn">Көшіру</button>
               <button class="btn btn-dark" id="docBtn">Word (.doc)</button>
@@ -461,9 +469,50 @@
 
       <section class="view" id="view-agents">
         <div class="grid-3">
-          <div class="card"><h3>Диар</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Бас стратег. Есептер, зертхана және талдау.</p></div>
-          <div class="card"><h3>Виктор</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Презентация және ойын/квест маманы. Фото + схемалы слайдтар.</p></div>
-          <div class="card"><h3>Олжас</h3><p style="color:var(--muted);font-size:13px;margin-top:8px;">Әдіскер. ҚР стандартына сай ҚМЖ және тест.</p></div>
+          <div class="id-card" onclick="openAgentModal('diar')">
+            <div class="id-photo">
+              <svg viewBox="0 0 80 80" width="74" height="74">
+                <circle cx="40" cy="28" r="14" fill="#f3cfa8"/>
+                <path d="M14,80 C16,56 26,48 40,48 C54,48 64,56 66,80 Z" fill="#0ea5e9"/>
+              </svg>
+            </div>
+            <div>
+              <span class="id-badge">ID-01 • КӨГІЛДІР ЖЕЙДЕ</span>
+              <h3>Диар</h3>
+              <div class="id-role">Бас стратег және зерттеуші</div>
+              <div class="id-goal">Есеп, зертхана және нақты талдау дайындайды.</div>
+            </div>
+          </div>
+
+          <div class="id-card" onclick="openAgentModal('viktor')">
+            <div class="id-photo">
+              <svg viewBox="0 0 80 80" width="74" height="74">
+                <circle cx="40" cy="28" r="14" fill="#f8d4c8"/>
+                <path d="M14,80 C16,56 26,48 40,48 C54,48 64,56 66,80 Z" fill="#8b5cf6"/>
+              </svg>
+            </div>
+            <div>
+              <span class="id-badge">ID-02 • КҮЛГІН ЖЕЙДЕ</span>
+              <h3>Виктор</h3>
+              <div class="id-role">Презентация және дизайн маманы</div>
+              <div class="id-goal">Слайд құрылымы, фото және ойын/квест жасайды.</div>
+            </div>
+          </div>
+
+          <div class="id-card" onclick="openAgentModal('olzhas')">
+            <div class="id-photo">
+              <svg viewBox="0 0 80 80" width="74" height="74">
+                <circle cx="40" cy="28" r="14" fill="#e8c39e"/>
+                <path d="M14,80 C16,56 26,48 40,48 C54,48 64,56 66,80 Z" fill="#10b981"/>
+              </svg>
+            </div>
+            <div>
+              <span class="id-badge">ID-03 • ЖАСЫЛ ЖЕЙДЕ</span>
+              <h3>Олжас</h3>
+              <div class="id-role">Әдіскер, ҚМЖ маманы</div>
+              <div class="id-goal">ҚР стандартына сай ҚМЖ мен тест құрастырады.</div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -472,9 +521,10 @@
           <div class="office-head">
             <div>
               <h2 style="font-size:17px;">3D Жанды E-Office</h2>
-              <p id="officeStatus" style="font-size:12px;color:var(--muted);margin-top:3px;">Авто-өмір қосулы — агентті бассаң, жеке карточкасы шығады</p>
+              <p id="officeStatus" style="font-size:12px;color:var(--muted);margin-top:3px;">Кеңсе режимі • Агентті бассаң, ID карточкасы шығады</p>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="pill" id="officeClock">08:17</span>
               <button class="btn btn-dark" onclick="sendAll('lounge')">Кофе ішуге</button>
               <button class="btn btn-dark" onclick="sendAll('board')">Тақтаға жинау</button>
               <button class="btn btn-dark" onclick="sendAll('desk')">ПК алдына</button>
@@ -483,6 +533,10 @@
           </div>
 
           <div class="room-3d">
+            <div class="windows-row">
+              <div class="office-window"></div>
+              <div class="office-window"></div>
+            </div>
             <div class="floor-3d"></div>
 
             <svg class="plant-3d" viewBox="0 0 84 114">
@@ -558,9 +612,9 @@
               <div class="bubble" id="b-diar">ПК-да талдаймын</div>
               <svg class="avatar-svg" viewBox="0 0 50 66">
                 <circle cx="25" cy="13" r="8.5" fill="#fde68a"/>
-                <rect x="14" y="23" width="22" height="23" rx="6" fill="#22d3ee"/>
-                <line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
-                <line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+                <rect x="14" y="23" width="22" height="23" rx="6" fill="#0ea5e9"/>
+                <line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                <line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
               </svg>
               <div class="coffee-mug"></div>
               <div class="person-tag">Диар</div>
@@ -570,9 +624,9 @@
               <div class="bubble" id="b-viktor">Дизайн құрам</div>
               <svg class="avatar-svg" viewBox="0 0 50 66">
                 <circle cx="25" cy="13" r="8.5" fill="#fbcfe8"/>
-                <rect x="14" y="23" width="22" height="23" rx="6" fill="#a78bfa"/>
-                <line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/>
-                <line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round"/>
+                <rect x="14" y="23" width="22" height="23" rx="6" fill="#8b5cf6"/>
+                <line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                <line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
               </svg>
               <div class="coffee-mug"></div>
               <div class="person-tag">Виктор</div>
@@ -583,8 +637,8 @@
               <svg class="avatar-svg" viewBox="0 0 50 66">
                 <circle cx="25" cy="13" r="8.5" fill="#bae6fd"/>
                 <rect x="14" y="23" width="22" height="23" rx="6" fill="#10b981"/>
-                <line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#6ee7b7" stroke-width="4" stroke-linecap="round"/>
-                <line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#6ee7b7" stroke-width="4" stroke-linecap="round"/>
+                <line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                <line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
               </svg>
               <div class="coffee-mug"></div>
               <div class="person-tag">Олжас</div>
@@ -637,8 +691,8 @@
         name: "Виктор",
         role: "Презентация және дизайн маманы",
         bio: "16:9 слайдтардың визуал үйлесімін, схемаларын және интерактивті ойын/квест сценарийлерін құрастырады.",
-        goal: "Оқушы мен тыңдаушыға түсінікті, көрнекі әрі таза құрылымды презентация дайындау.",
-        system: "Сен Викторсың — презентация маманы. Слайдтарды таза құрылыммен жаз. #, *, **, ---, ===, $ таңбаларын қолданба."
+        goal: "Оқушы мен тыңдаушыға түсінікті, көрнекі әрі мазмұнды презентация дайындау.",
+        system: "Сен Викторсың — презентация маманы. Әр слайдқа толық әрі нақты тезистер жаз. #, *, **, ---, ===, $ таңбаларын қолданба."
       },
       olzhas: {
         name: "Олжас",
@@ -655,8 +709,8 @@
     };
 
     const TYPE_FORMATS = {
-      "ҚМЖ": "ҚР стандартына сай ҚМЖ: 1. Жалпы мәлімет, 2. Оқу және сабақ мақсаты, 3. Сабақ барысы (уақыт, мұғалім/оқушы әрекеті, бағалау), 4. Дескрипторлы тапсырмалар, 5. Үй жұмысы.",
-      "Презентация": "8 слайд жаз. Әр слайдты дәл осылай баста:\nСлайд 1: Тақырыбы\n- Тезис 1\n- Тезис 2",
+      "ҚМЖ": "ҚР стандартына сай толық ҚМЖ: 1. Жалпы мәлімет, 2. Оқу және сабақ мақсаты, 3. Сабақ барысы (уақыт, мұғалім/оқушы әрекеті, бағалау), 4. Дескрипторлы тапсырмалар, 5. Үй жұмысы.",
+      "Презентация": "8 слайд жаз. Әр слайдта кемінде 4–5 толық тезис болсын. Әр слайдты дәл осылай баста:\nСлайд 1: Тақырыбы\n- Негізгі мазмұн және анықтама\n- Нақты мысал немесе факт\n- Практикалық маңызы\n- Қорытынды ой",
       "Есептер": "Деңгейлік есептер (A, B, C): Берілгені, Формуласы, Шешуі, Жауабы.",
       "Зертхана": "Зертханалық жұмыс: Мақсаты, Құрал-жабдықтар, Қауіпсіздік, Барысы, Кесте, Қорытынды.",
       "Тест": "10 тест сұрағы (A, B, C, D) және соңында жауап кілті.",
@@ -668,6 +722,13 @@
     let modalAgentKey = "diar";
     let currentDrink = "Эспрессо";
     const historyList = [];
+
+    function updateClock() {
+      const el = document.getElementById("officeClock");
+      if (el) el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
 
     function cleanOutputText(raw) {
       if (!raw) return "";
@@ -715,11 +776,7 @@
       studio: { diar: ["68%","335px","Тексерем"],      viktor: ["77%","345px","Слайд макет"], olzhas: ["85%","330px","Түзету"] }
     };
 
-    const DRINK_COLORS = {
-      "Эспрессо": "#451a03",
-      "Американо": "#1c1917",
-      "Капучино": "#fef3c7"
-    };
+    const DRINK_COLORS = { "Эспрессо": "#451a03", "Американо": "#1c1917", "Капучино": "#fef3c7" };
 
     function setDrinkingState(id, active, drink = currentDrink) {
       const person = document.getElementById("p-" + id);
@@ -797,7 +854,7 @@
       autoLife = !autoLife;
       document.getElementById("autoBtn").textContent = "Авто-өмір: " + (autoLife ? "Қосулы" : "Өшірулі");
       document.getElementById("officeStatus").textContent = autoLife
-        ? "Авто-өмір қосулы — агентті бассаң, жеке карточкасы шығады"
+        ? "Кеңсе режимі • Агентті бассаң, ID карточкасы шығады"
         : "Авто-өмір тоқтатылды";
     }
 
@@ -811,7 +868,7 @@
       const prompt = [
         `Тапсырма түрі: ${selectedType}`,
         `Тақырып: ${title}`,
-        `Талаптар: ${desc || "Тақырыпқа сай нақтыла."}`,
+        `Талаптар: ${desc || "Тақырыпқа сай толық әрі нақты дайында."}`,
         TYPE_FORMATS[selectedType] || "",
         "Ешқандай #, *, **, ---, ===, $ таңбаларын қолданба."
       ].join("\n\n");
@@ -821,7 +878,7 @@
       document.getElementById("outTitle").textContent = title;
       document.getElementById("outMeta").textContent = `Орындаушы: ${AGENTS[agent].name} • Түрі: ${selectedType}`;
       status.textContent = "Орындалуда...";
-      outBox.textContent = "AI жауап дайындап жатыр...";
+      outBox.textContent = "Дайындалуда...";
 
       try {
         const res = await fetch("/api/chat", {
@@ -857,21 +914,33 @@
       }
     }
 
-    async function fetchUniqueSlideImage(baseTitle, subTopic, usedSet) {
-      const queries = [
-        `${subTopic} nature`,
+    const FALLBACK_QUERIES = [
+      "nature conservation forest",
+      "clean river water",
+      "wildlife biodiversity",
+      "renewable energy solar",
+      "recycling sustainability",
+      "climate action earth",
+      "eco friendly city",
+      "ocean protection coral"
+    ];
+
+    async function fetchUniqueSlideImage(baseTitle, subTopic, idx, usedSet) {
+      const candidates = [
+        subTopic,
         `${baseTitle} ${subTopic}`,
-        `${baseTitle} photo`,
-        "environment conservation"
+        FALLBACK_QUERIES[idx % FALLBACK_QUERIES.length],
+        baseTitle
       ];
-      for (const q of queries) {
+      for (const q of candidates) {
+        if (!q) continue;
         const img = await fetchWebImage(q);
         if (img && !usedSet.has(img)) {
           usedSet.add(img);
           return img;
         }
       }
-      return null;
+      return Array.from(usedSet)[idx % Math.max(1, usedSet.size)] || null;
     }
 
     async function downloadPptx(title, text) {
@@ -896,8 +965,8 @@
           const rawTitle = lines[0] || `${title} — Слайд ${idx + 1}`;
           const heading = rawTitle.replace(/^Слайд\s+\d+\s*:\s*/i, `Слайд ${idx + 1}: `);
           const subTopic = rawTitle.replace(/^Слайд\s+\d+\s*:\s*/i, "").trim();
-          const body = lines.slice(1).slice(0, 4).join("\n");
-          const slideImg = await fetchUniqueSlideImage(title, subTopic, usedImages);
+          const body = lines.slice(1).join("\n");
+          const slideImg = await fetchUniqueSlideImage(title, subTopic, idx, usedImages);
 
           const slide = pptx.addSlide();
           slide.background = { color: "06101F" };
@@ -909,27 +978,27 @@
           slide.addShape(pptx.ShapeType.line, { x: 0.55, y: 1.12, w: 12.2, h: 0, line: { color: "1E4E79", width: 1.2 } });
 
           slide.addShape(pptx.ShapeType.roundRect, {
-            x: 0.55, y: 1.55, w: 5.8, h: 3.9,
+            x: 0.55, y: 1.4, w: 6.45, h: 5.15,
             fill: { color: "0C1F38" }, line: { color: "1E3A5F", width: 1 }, rectRadius: 0.1
           });
           slide.addText(body, {
-            x: 0.8, y: 1.78, w: 5.3, h: 3.45,
-            fontSize: 11.5, color: "E8F2FF", fontFace: "Times New Roman", valign: "top", wrap: true, lineSpacingMultiple: 1.15
+            x: 0.8, y: 1.62, w: 5.95, h: 4.72,
+            fontSize: 11.5, color: "E8F2FF", fontFace: "Times New Roman", valign: "top", wrap: true, lineSpacingMultiple: 1.18
           });
 
           slide.addShape(pptx.ShapeType.roundRect, {
-            x: 6.65, y: 1.55, w: 6.1, h: 4.3,
+            x: 7.25, y: 1.4, w: 5.5, h: 4.25,
             fill: { color: "0B223F" }, line: { color: "22D3EE", width: 1.2 }, rectRadius: 0.1
           });
 
           if (slideImg) {
             slide.addImage({
-              data: slideImg, x: 6.78, y: 1.68, w: 5.84, h: 4.04,
-              sizing: { type: "cover", w: 5.84, h: 4.04 }
+              data: slideImg, x: 7.38, y: 1.53, w: 5.24, h: 3.99,
+              sizing: { type: "cover", w: 5.24, h: 3.99 }
             });
           } else {
             slide.addText(subTopic || title, {
-              x: 6.9, y: 2.8, w: 5.6, h: 1.6,
+              x: 7.45, y: 2.8, w: 5.1, h: 1.6,
               fontSize: 16, bold: true, color: "7DD3FC", fontFace: "Times New Roman", align: "center", valign: "middle", wrap: true
             });
           }
