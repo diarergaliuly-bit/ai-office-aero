@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
@@ -167,7 +167,6 @@
     }
     .room-3d.focus-board .room-stage { transform: scale(1.24) translateY(58px); }
     .room-3d.focus-coffee .room-stage { transform: scale(1.28) translate(135px, -85px); }
-    .room-3d.focus-tv .room-stage { transform: scale(1.28) translate(-145px, -85px); }
     .room-3d.focus-desks .room-stage { transform: scale(1.16) translateY(10px); }
 
     .windows-row {
@@ -268,48 +267,6 @@
       display: flex; align-items: center; justify-content: center; font-size: 10px; color: #fef3c7; font-weight: 600;
     }
 
-    /* Modern 3D Smart TV */
-    .studio-3d {
-      position: absolute; right: 20px; bottom: 18px; width: 188px; height: 146px;
-      background: transparent; border: none; padding: 0; text-align: center; z-index: 4;
-      perspective: 700px; cursor: pointer;
-    }
-    .tv-bezel {
-      position: relative; width: 100%; height: 112px; border-radius: 10px; padding: 6px 6px 10px;
-      background: linear-gradient(155deg, #1f2937 0%, #0b1120 65%, #334155 100%);
-      border: 1.5px solid #64748b; transform: rotateY(-12deg) rotateX(4deg);
-      box-shadow: -8px 14px 24px rgba(15, 23, 42, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-    .tv-screen {
-      width: 100%; height: 100%; border-radius: 6px; overflow: hidden; position: relative;
-      background:
-        radial-gradient(circle at 22% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
-        linear-gradient(135deg, #0f2947 0%, #16324f 55%, #0c1b2e 100%);
-      border: 1px solid #38bdf8;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #f8fafc;
-    }
-    .tv-glare {
-      position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(115deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 38%, transparent 40%);
-    }
-    .tv-label-top { font-size: 8.5px; letter-spacing: 0.08em; color: #7dd3fc; font-weight: 700; text-transform: uppercase; }
-    .tv-title { font-size: 11.5px; font-weight: 700; color: #f8fafc; margin-top: 3px; }
-    .tv-sub { font-size: 9px; color: #cbd5e1; margin-top: 2px; }
-    .tv-led {
-      position: absolute; right: 16px; bottom: 3px; width: 6px; height: 3px; border-radius: 999px;
-      background: #38bdf8; box-shadow: 0 0 6px #38bdf8;
-    }
-    .tv-neck {
-      width: 26px; height: 12px; margin: 0 auto;
-      background: linear-gradient(180deg, #475569, #1e293b);
-      clip-path: polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%);
-    }
-    .tv-stand-base {
-      width: 96px; height: 8px; margin: 0 auto; border-radius: 999px;
-      background: linear-gradient(90deg, #334155, #94a3b8, #334155);
-      box-shadow: 0 6px 12px rgba(15, 23, 42, 0.45);
-    }
-
     .desk-3d {
       position: absolute; width: 176px; height: 92px; z-index: 3;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
@@ -335,7 +292,7 @@
 
     .person {
       position: absolute; width: 92px; display: flex; flex-direction: column; align-items: center;
-      transition: left 1.4s ease, top 1.4s ease; cursor: pointer; z-index: 6;
+      transition: left 1.4s ease, top 1.4s ease, opacity 0.3s ease; cursor: pointer; z-index: 6;
     }
     .bubble {
       background: #1e2d40; border: 1px solid #7dd3fc; color: #f8fafc;
@@ -393,7 +350,7 @@
 
     /* Window City & Park Modal (High-floor Canvas view) */
     .window-modal {
-      width: 100%; max-width: 880px; background: #1e293b; border: 2px solid #475569;
+      width: 100%; max-width: 900px; background: #1e293b; border: 2px solid #475569;
       border-radius: 18px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
     .office-window-wall {
@@ -413,7 +370,7 @@
     }
     .park-frame::after {
       content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
-      background: linear-gradient(115deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 34%, transparent 36%);
+      background: linear-gradient(115deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 32%, transparent 34%);
     }
     .park-canvas { width: 100%; height: 100%; display: block; }
     .window-sill {
@@ -496,7 +453,7 @@
     <div class="content">
       <section class="view" id="view-dash">
         <div class="grid-3">
-          <div class="card"><h3>3D ЖИ Офис</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Терезеден көрінетін қала/парк, 10 кітаптық кітапхана, Smart 3D TV, кофемашина және жеке ДК-лер.</p></div>
+          <div class="card"><h3>3D ЖИ Офис</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Терезеден көрінетін қала/парк, 10 кітаптық кітапхана, кофемашина және жеке ДК-лер.</p></div>
           <div class="card"><h3 id="statCount">0 тапсырма</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Осы сессияда орындалған материалдар.</p></div>
           <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word құжаты және әр слайдқа жеке фото/схемалы PowerPoint.</p></div>
         </div>
@@ -589,7 +546,6 @@
               <button class="focus-btn" data-cam="board" onclick="setOfficeCamera('board', 'Интерактивті тақта фокусы')">Тақта</button>
               <button class="focus-btn" data-cam="desks" onclick="setOfficeCamera('desks', 'Мамандардың ПК аймағы')">ПК-лар</button>
               <button class="focus-btn" data-cam="coffee" onclick="setOfficeCamera('coffee', 'Кофе-аймақ фокусы')">Кофе</button>
-              <button class="focus-btn" data-cam="tv" onclick="setOfficeCamera('tv', 'Smart 3D TV фокусы')">3D ТВ</button>
               <button class="focus-btn" onclick="openWindowModal()">Терезеден қарау</button>
               <button class="focus-btn" onclick="openLibraryModal()">Кітап сөресі (10 кітап)</button>
             </div>
@@ -646,20 +602,6 @@
 
               <div class="lounge-3d"><div class="sofa-back">Жұмсақ диван</div><div class="sofa-seat"></div><div class="table-3d">Журнал үстелі</div></div>
 
-              <div class="studio-3d" onclick="setOfficeCamera('tv', 'Smart 3D TV фокусы')">
-                <div class="tv-bezel">
-                  <div class="tv-screen">
-                    <div class="tv-glare"></div>
-                    <span class="tv-label-top">Smart 3D TV</span>
-                    <strong class="tv-title" id="tvTopic">Слайд &amp; Фото</strong>
-                    <span class="tv-sub">4K Студия экраны</span>
-                  </div>
-                  <span class="tv-led"></span>
-                </div>
-                <div class="tv-neck"></div>
-                <div class="tv-stand-base"></div>
-              </div>
-
               <div class="person" id="p-diar" style="left:15%;top:152px;" onclick="openAgentModal('diar')">
                 <div class="bubble" id="b-diar">ПК-да талдаймын</div>
                 <svg class="avatar-svg" viewBox="0 0 50 66"><circle cx="25" cy="13" r="8.5" fill="#fde68a"/><rect x="14" y="23" width="22" height="23" rx="6" fill="#0ea5e9"/><line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/><line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/></svg>
@@ -710,15 +652,16 @@
     </div>
   </div>
 
-  <!-- Window City & Park Modal (High-floor Canvas view with agents, cars & sidewalks) -->
+  <!-- Window City & Park Modal (High-floor Canvas view) -->
   <div class="modal-backdrop" id="windowModalBackdrop" onclick="closeWindowModal()">
     <div class="window-modal" onclick="event.stopPropagation()">
       <div class="modal-head">
         <div>
           <h3 style="font-size:17px;">Терезеден көрініс — Биік қабаттан саябақ</h3>
-          <div class="agent-modal-role" id="windowMoodLabel">Күндізгі режим • Агенттер серуендеп жүр</div>
+          <div class="agent-modal-role" id="windowMoodLabel">Авто-күн циклі • Адамдар дүкен мен кітапханаға кіріп-шығып жүр</div>
         </div>
         <div class="window-actions">
+          <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="setWindowWeather('auto')">Авто</button>
           <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="setWindowWeather('day')">Күн</button>
           <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="setWindowWeather('sunset')">Кеш</button>
           <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="toggleAgentsOutside()">Агентті шығару/қайтару</button>
@@ -764,8 +707,7 @@
         <div class="reader-page" id="readerPageContent"></div>
       </div>
     </div>
-  </div> 
-<script>
+  </div><script>
     const AGENTS = {
       diar: { name: "Диар", role: "Бас стратег және зерттеуші", bio: "Күрделі есептерді, зертханалық жұмыстарды және ғылыми деректерді талдайтын аналитик маман.", goal: "Формулалар, өлшем бірліктер мен дәлелді қорытындылар арқылы ең нақты стратегияны ұсыну.", system: "Сен Диарсың — бас стратег. Нақты, логикалық, қазақ тілінде жаз. #, *, **, ---, ===, $ таңбаларын қолданба." },
       viktor: { name: "Виктор", role: "Презентация және дизайн маманы", bio: "16:9 слайдтардың визуал үйлесімін, схемаларын және интерактивті ойын/квест сценарийлерін құрастырады.", goal: "Оқушы мен тыңдаушыға түсінікті, көрнекі әрі мазмұнды презентация дайындау.", system: "Сен Викторсың — презентация маманы. Әр слайдқа толық әрі нақты тезистер жаз. #, *, **, ---, ===, $ таңбаларын қолданба." },
@@ -800,20 +742,12 @@
       if (!grid) return;
       grid.innerHTML = LIBRARY_BOOKS.map(b => `
         <div class="book-card" onclick="openBook('${b.id}')">
-          <div class="book-spine" style="background:${b.color};">
-            <span>${b.tag}</span>
-            <span>200 БЕТ</span>
-          </div>
-          <h4>${b.title}</h4>
-          <small>${b.desc}</small>
+          <div class="book-spine" style="background:${b.color};"><span>${b.tag}</span><span>200 БЕТ</span></div>
+          <h4>${b.title}</h4><small>${b.desc}</small>
         </div>
       `).join("");
     }
-    function openLibraryModal() {
-      renderBooksGrid(); showBooksList();
-      document.getElementById("libraryModalBackdrop").classList.add("open");
-      playSoftTabSound();
-    }
+    function openLibraryModal() { renderBooksGrid(); showBooksList(); document.getElementById("libraryModalBackdrop").classList.add("open"); playSoftTabSound(); }
     function closeLibraryModal() { document.getElementById("libraryModalBackdrop").classList.remove("open"); }
     function showBooksList() {
       document.getElementById("booksGrid").style.display = "grid";
@@ -822,8 +756,7 @@
       document.getElementById("libSubtitle").textContent = "Тақырыпты таңдап, 1–200 бет аралығында оқыңыз";
     }
     function openBook(id) {
-      currentBook = LIBRARY_BOOKS.find(b => b.id === id);
-      if (!currentBook) return;
+      currentBook = LIBRARY_BOOKS.find(b => b.id === id); if (!currentBook) return;
       currentPage = 1;
       document.getElementById("booksGrid").style.display = "none";
       document.getElementById("readerBox").classList.add("open");
@@ -844,8 +777,8 @@
         <p><strong>Өзін-өзі тексеру сұрағы:</strong> «${chapter}» тақырыбы бойынша осы беттегі негізгі қағидаға нақты 1 мысал келтіріңіз және оны қалай қолдануға болатынын түсіндіріңіз.</p>
       `;
     }
-    function changeBookPage(delta) { if (currentBook) { currentPage = Math.max(1, Math.min(200, currentPage + delta)); renderBookPage(); } }
-    function jumpToBookPage(val) { if (currentBook) { currentPage = Math.max(1, Math.min(200, parseInt(val, 10) || 1)); renderBookPage(); } }
+    function changeBookPage(d) { if (currentBook) { currentPage = Math.max(1, Math.min(200, currentPage + d)); renderBookPage(); } }
+    function jumpToBookPage(v) { if (currentBook) { currentPage = Math.max(1, Math.min(200, parseInt(v, 10) || 1)); renderBookPage(); } }
     async function expandCurrentPageWithAI() {
       if (!currentBook) return;
       const chapIdx = Math.min(currentBook.chapters.length - 1, Math.floor((currentPage - 1) / 25));
@@ -862,42 +795,61 @@
       } catch (e) { box.innerHTML = oldHtml + `<p style="color:#b91c1c;margin-top:10px;font-size:12px;">AI байланыс қатесі: ${e.message}</p>`; }
     }
 
-    /* High-Quality Canvas Park, Cars, Sidewalks & Office Agents Outside */
-    let parkWeather = "day", agentsOutside = true, parkAnimId = null, parkTick = 0;
+    /* High-Quality Canvas Park: Sun Cycle, Shops Entry/Exit, Bags/Books, Benches, Trash Bins */
+    let parkWeather = "auto", sunCycle = 0.25, agentsOutside = true, parkAnimId = null, parkTick = 0;
+    const SHOP_DOORS = { grocery: { x: 330, doorY: 242, item: "bag" }, bookcafe: { x: 630, doorY: 242, item: "book" } };
+    const BENCHES = [{ x: 185, y: 400 }, { x: 755, y: 400 }];
+
     const cars = [
-      { x: -120, y: 446, speed: 2.35, dir: 1, color: "#ef4444", roof: "#fecaca", kind: "sedan" },
-      { x: 1080, y: 484, speed: 2.05, dir: -1, color: "#0ea5e9", roof: "#bae6fd", kind: "suv" },
-      { x: -340, y: 446, speed: 1.85, dir: 1, color: "#f59e0b", roof: "#fef08a", kind: "van" },
-      { x: 1320, y: 484, speed: 2.55, dir: -1, color: "#10b981", roof: "#a7f3d0", kind: "sedan" }
+      { x: -120, y: 454, speed: 2.35, dir: 1, color: "#ef4444", roof: "#fecaca", kind: "sedan" },
+      { x: 1080, y: 494, speed: 2.05, dir: -1, color: "#0ea5e9", roof: "#bae6fd", kind: "suv" },
+      { x: -340, y: 454, speed: 1.85, dir: 1, color: "#f59e0b", roof: "#fef08a", kind: "van" },
+      { x: 1320, y: 494, speed: 2.55, dir: -1, color: "#10b981", roof: "#a7f3d0", kind: "sedan" }
     ];
-    const walkers = [
-      { x: 90, y: 392, speed: 0.72, dir: 1, shirt: "#6366f1", pants: "#1e293b" },
-      { x: 740, y: 406, speed: 0.62, dir: -1, shirt: "#ec4899", pants: "#334155" },
-      { x: 420, y: 398, speed: 0.58, dir: 1, shirt: "#eab308", pants: "#0f172a" }
-    ];
-    const officeWalkers = [
-      { id: "diar", label: "Диар", x: 300, y: 396, targetX: 620, speed: 0.92, shirt: "#0ea5e9" },
-      { id: "viktor", label: "Виктор", x: 520, y: 410, targetX: 220, speed: 0.85, shirt: "#8b5cf6" },
-      { id: "olzhas", label: "Олжас", x: 680, y: 398, targetX: 430, speed: 0.88, shirt: "#10b981" }
+
+    function makeCitizen(x, shirt, pants, roleLabel = "") {
+      return {
+        x, y: 406, shirt, pants, roleLabel,
+        state: "walk", // walk | going_shop | inside_shop | sitting
+        targetX: 100 + Math.random() * 760,
+        shopKey: null, timer: 0, item: null, benchIdx: null
+      };
+    }
+    const citizens = [
+      makeCitizen(120, "#6366f1", "#1e293b"),
+      makeCitizen(420, "#ec4899", "#334155"),
+      makeCitizen(720, "#eab308", "#0f172a"),
+      makeCitizen(290, "#0ea5e9", "#0f172a", "Диар"),
+      makeCitizen(540, "#8b5cf6", "#0f172a", "Виктор"),
+      makeCitizen(690, "#10b981", "#0f172a", "Олжас")
     ];
 
     function setWindowWeather(mode) {
       parkWeather = mode;
+      if (mode === "day") sunCycle = 0.25;
+      if (mode === "sunset") sunCycle = 0.82;
+      updateWindowMoodLabel();
+      pushOfficeFeed("Терезе режимі: " + (mode === "auto" ? "Авто күн циклі" : mode === "sunset" ? "Кеш" : "Күн"));
+    }
+    function updateWindowMoodLabel() {
       const lbl = document.getElementById("windowMoodLabel");
-      if (lbl) lbl.textContent = (mode === "sunset" ? "Кешкі режим" : "Күндізгі режим") + " • " + (agentsOutside ? "Агенттер сыртта серуендеп жүр" : "Агенттер кеңседе");
-      pushOfficeFeed("Терезе ауа райы: " + (mode === "sunset" ? "Кеш" : "Күн"));
+      if (!lbl) return;
+      const isNight = sunCycle > 0.72 || sunCycle < 0.08;
+      const modeTxt = parkWeather === "auto" ? (isNight ? "Кеш/Ымырт" : "Күн шығып тұр") : (parkWeather === "sunset" ? "Кешкі шамдар" : "Күндізгі жарық");
+      lbl.textContent = `${modeTxt} • ${agentsOutside ? "Адамдар дүкен/кітапханаға кіріп-шығып жүр" : "Агенттер кеңседе"}`;
     }
     function toggleAgentsOutside() {
       agentsOutside = !agentsOutside;
-      setWindowWeather(parkWeather);
-      officeWalkers.forEach(w => {
-        document.getElementById("p-" + w.id).style.opacity = agentsOutside ? "0.45" : "1";
-        document.getElementById("b-" + w.id).textContent = agentsOutside ? "Саябақта жүрмін" : "ПК-дамын";
+      updateWindowMoodLabel();
+      citizens.filter(c => c.roleLabel).forEach(c => {
+        const id = c.roleLabel === "Диар" ? "diar" : c.roleLabel === "Виктор" ? "viktor" : "olzhas";
+        document.getElementById("p-" + id).style.opacity = agentsOutside ? "0.45" : "1";
+        document.getElementById("b-" + id).textContent = agentsOutside ? "Саябақтамын" : "ПК-дамын";
       });
     }
     function openWindowModal() {
       document.getElementById("windowModalBackdrop").classList.add("open");
-      pushOfficeFeed("Терезеден саябақ, көліктер мен агенттерді бақылап тұрсыз");
+      pushOfficeFeed("Терезеден саябақ, дүкендер мен агенттерді бақылап тұрсыз");
       playSoftTabSound();
       if (!parkAnimId) drawParkScene();
     }
@@ -906,32 +858,34 @@
       if (parkAnimId) { cancelAnimationFrame(parkAnimId); parkAnimId = null; }
     }
 
-    function drawBuilding(ctx, x, y, w, h, baseColor, accentColor, shopText) {
+    function drawBuilding(ctx, x, y, w, h, baseColor, accentColor, shopText, nightFactor) {
       const grad = ctx.createLinearGradient(x, y, x + w, y);
       grad.addColorStop(0, baseColor); grad.addColorStop(0.7, accentColor); grad.addColorStop(1, "#0f172a");
       ctx.fillStyle = grad; ctx.fillRect(x, y, w, h);
       ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(x + 4, y, 8, h);
-      const cols = Math.max(2, Math.floor((w - 18) / 22)), rows = Math.max(2, Math.floor((h - (shopText ? 56 : 24)) / 26));
+      const cols = Math.max(2, Math.floor((w - 18) / 22)), rows = Math.max(2, Math.floor((h - (shopText ? 58 : 24)) / 26));
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
           const wx = x + 12 + c * 22, wy = y + 12 + r * 26;
-          const lit = parkWeather === "sunset" && (r + c) % 2 === 0;
+          const lit = nightFactor > 0.35 && (r + c) % 2 === 0;
           ctx.fillStyle = lit ? "#fde68a" : "rgba(186,230,253,0.45)";
           ctx.fillRect(wx, wy, 12, 16);
         }
       }
       if (shopText) {
-        ctx.fillStyle = "#dc2626"; ctx.fillRect(x, y + h - 42, w, 18);
+        ctx.fillStyle = "#dc2626"; ctx.fillRect(x, y + h - 46, w, 18);
         ctx.fillStyle = "#f8fafc"; ctx.font = "bold 9px Arial"; ctx.textAlign = "center";
-        ctx.fillText(shopText, x + w / 2, y + h - 30);
-        ctx.fillStyle = "#fef3c7"; ctx.fillRect(x + 8, y + h - 24, w - 16, 24);
-        ctx.fillStyle = "#334155"; ctx.fillRect(x + w * 0.55, y + h - 20, 22, 20);
+        ctx.fillText(shopText, x + w / 2, y + h - 34);
+        ctx.fillStyle = "#fef3c7"; ctx.fillRect(x + 8, y + h - 28, w - 16, 28);
+        // Door
+        ctx.fillStyle = "#334155"; ctx.fillRect(x + w / 2 - 13, y + h - 24, 26, 24);
+        ctx.fillStyle = nightFactor > 0.35 ? "#fef08a" : "#bae6fd"; ctx.fillRect(x + w / 2 - 9, y + h - 20, 18, 12);
       }
     }
 
     function drawTree(ctx, x, y, scale = 1) {
       ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
-      ctx.fillStyle = "rgba(15,23,42,0.22)"; ctx.beginPath(); ctx.ellipse(4, 2, 26, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(15,23,42,0.24)"; ctx.beginPath(); ctx.ellipse(4, 2, 26, 8, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#6b4423"; ctx.fillRect(-5, -34, 10, 36);
       const g = ctx.createRadialGradient(-8, -56, 4, 0, -48, 34);
       g.addColorStop(0, "#86efac"); g.addColorStop(0.55, "#16a34a"); g.addColorStop(1, "#14532d");
@@ -939,31 +893,107 @@
       ctx.restore();
     }
 
-    function drawPersonFigure(ctx, x, y, shirt, pants, phase, label) {
-      const bob = Math.abs(Math.sin(phase)) * 2.2, swing = Math.sin(phase) * 7;
-      ctx.save(); ctx.translate(x, y);
+    function drawBenchAndTrash(ctx, bx, by, nightFactor) {
+      // Bench
+      ctx.fillStyle = "#78350f"; ctx.fillRect(bx, by - 12, 66, 8);
+      ctx.fillStyle = "#92400e"; ctx.fillRect(bx + 2, by - 22, 62, 6);
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(bx + 6, by - 4, 6, 12); ctx.fillRect(bx + 54, by - 4, 6, 12);
+      // Trash bin beside bench
+      ctx.fillStyle = "#334155"; ctx.fillRect(bx + 74, by - 18, 14, 22);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(bx + 72, by - 21, 18, 4);
+      // Street lamp
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(bx - 14, by + 8); ctx.lineTo(bx - 14, by - 76); ctx.lineTo(bx - 2, by - 76); ctx.stroke();
+      ctx.fillStyle = nightFactor > 0.35 ? "#fef08a" : "#e2e8f0";
+      ctx.beginPath(); ctx.arc(bx - 2, by - 74, 5, 0, Math.PI * 2); ctx.fill();
+      if (nightFactor > 0.35) {
+        const lg = ctx.createRadialGradient(bx - 2, by - 74, 2, bx - 2, by - 62, 34);
+        lg.addColorStop(0, "rgba(254,240,138,0.55)"); lg.addColorStop(1, "rgba(254,240,138,0)");
+        ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(bx - 2, by - 62, 34, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function drawCitizen(ctx, c, phase) {
+      if (c.state === "inside_shop") return;
+      const isSitting = c.state === "sitting";
+      const bob = isSitting ? 0 : Math.abs(Math.sin(phase)) * 2.2;
+      const swing = isSitting ? 0 : Math.sin(phase) * 7;
+      ctx.save(); ctx.translate(c.x, c.y);
       ctx.fillStyle = "rgba(15,23,42,0.28)"; ctx.beginPath(); ctx.ellipse(0, 2, 11, 4, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = pants; ctx.lineWidth = 3.5; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(-3, -16); ctx.lineTo(-3 + swing, 0); ctx.moveTo(3, -16); ctx.lineTo(3 - swing, 0); ctx.stroke();
-      ctx.fillStyle = shirt; ctx.beginPath(); ctx.roundRect(-8, -36 - bob, 16, 22, 5); ctx.fill();
+      ctx.strokeStyle = c.pants; ctx.lineWidth = 3.5; ctx.lineCap = "round";
+      if (isSitting) {
+        ctx.beginPath(); ctx.moveTo(-3, -14); ctx.lineTo(8, -12); ctx.lineTo(10, -2); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.moveTo(-3, -16); ctx.lineTo(-3 + swing, 0); ctx.moveTo(3, -16); ctx.lineTo(3 - swing, 0); ctx.stroke();
+      }
+      ctx.fillStyle = c.shirt; ctx.beginPath(); ctx.roundRect(-8, -36 - bob, 16, 22, 5); ctx.fill();
       ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(0, -43 - bob, 6.5, 0, Math.PI * 2); ctx.fill();
-      if (label) {
-        ctx.fillStyle = "rgba(15,23,42,0.82)"; ctx.beginPath(); ctx.roundRect(-24, -64 - bob, 48, 14, 6); ctx.fill();
-        ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 9px Arial"; ctx.textAlign = "center"; ctx.fillText(label, 0, -54 - bob);
+
+      // Carried grocery bag or book after leaving shop
+      if (c.item === "bag") {
+        ctx.fillStyle = "#f59e0b"; ctx.fillRect(9, -22 - bob, 11, 13);
+        ctx.strokeStyle = "#fef3c7"; ctx.lineWidth = 1.5; ctx.strokeRect(11, -26 - bob, 7, 4);
+      } else if (c.item === "book") {
+        ctx.fillStyle = "#0284c7"; ctx.fillRect(9, -24 - bob, 12, 9);
+        ctx.fillStyle = "#f8fafc"; ctx.fillRect(11, -22 - bob, 8, 5);
+      }
+
+      if (c.roleLabel) {
+        ctx.fillStyle = "rgba(15,23,42,0.85)"; ctx.beginPath(); ctx.roundRect(-24, -64 - bob, 48, 14, 6); ctx.fill();
+        ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 9px Arial"; ctx.textAlign = "center"; ctx.fillText(c.roleLabel, 0, -54 - bob);
       }
       ctx.restore();
     }
 
-    function drawCar(ctx, c) {
+    function drawCar(ctx, c, nightFactor) {
       ctx.save(); ctx.translate(c.x, c.y);
-      ctx.fillStyle = "rgba(0,0,0,0.32)"; ctx.beginPath(); ctx.ellipse(0, 14, 42, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.34)"; ctx.beginPath(); ctx.ellipse(0, 14, 42, 7, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = c.color; ctx.beginPath(); ctx.roundRect(-38, -8, 76, 21, 6); ctx.fill();
       ctx.fillStyle = c.roof; ctx.beginPath(); ctx.roundRect(-24, -21, c.kind === "van" ? 50 : 42, 15, 5); ctx.fill();
       ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(-22, 13, 7, 0, Math.PI * 2); ctx.arc(22, 13, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#fef08a";
-      const hx = c.dir > 0 ? 36 : -40;
-      ctx.fillRect(hx, -1, 4, 6);
+      ctx.fillStyle = nightFactor > 0.35 ? "#fef08a" : "#fde047";
+      ctx.fillRect(c.dir > 0 ? 36 : -40, -1, 4, 6);
+      ctx.fillStyle = "#ef4444"; ctx.fillRect(c.dir > 0 ? -40 : 36, 0, 3, 5);
       ctx.restore();
+    }
+
+    function updateCitizen(c, idx) {
+      if (c.roleLabel && !agentsOutside) return;
+      if (c.state === "inside_shop") {
+        c.timer--;
+        if (c.timer <= 0) {
+          c.state = "walk";
+          c.item = SHOP_DOORS[c.shopKey]?.item || "bag";
+          c.targetX = 120 + Math.random() * 720;
+          pushOfficeFeed(`${c.roleLabel || "Тұрғын"} ${c.shopKey === "grocery" ? "дүкеннен пакетпен" : "кітапханадан кітаппен"} шықты`);
+        }
+        return;
+      }
+      if (c.state === "sitting") {
+        c.timer--;
+        if (c.timer <= 0) { c.state = "walk"; c.targetX = 120 + Math.random() * 720; }
+        return;
+      }
+      const dx = c.targetX - c.x;
+      if (Math.abs(dx) < 8) {
+        if (c.state === "going_shop") {
+          c.state = "inside_shop"; c.timer = 110 + Math.floor(Math.random() * 90);
+          return;
+        }
+        const roll = Math.random();
+        if (roll < 0.38) {
+          c.shopKey = Math.random() < 0.5 ? "grocery" : "bookcafe";
+          c.targetX = SHOP_DOORS[c.shopKey].x; c.state = "going_shop";
+        } else if (roll < 0.65) {
+          const bi = idx % BENCHES.length;
+          c.x = BENCHES[bi].x + 28; c.y = BENCHES[bi].y + 4; c.state = "sitting"; c.timer = 180;
+        } else {
+          c.y = 406; c.targetX = 90 + Math.random() * 780;
+        }
+      } else {
+        c.y = 406;
+        c.x += Math.sign(dx) * (c.roleLabel ? 1.05 : 0.85);
+      }
     }
 
     function drawParkScene() {
@@ -971,90 +1001,73 @@
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       parkTick += 0.05;
+      if (parkWeather === "auto") {
+        sunCycle = (sunCycle + 0.00055) % 1;
+        if (Math.floor(parkTick * 20) % 180 === 0) updateWindowMoodLabel();
+      }
+      const nightFactor = Math.max(0, Math.sin((sunCycle - 0.55) * Math.PI));
 
       const sky = ctx.createLinearGradient(0, 0, 0, 235);
-      if (parkWeather === "sunset") {
-        sky.addColorStop(0, "#312e81"); sky.addColorStop(0.55, "#c2410c"); sky.addColorStop(1, "#fdba74");
+      if (nightFactor > 0.35) {
+        sky.addColorStop(0, "#0f172a"); sky.addColorStop(0.55, "#581c87"); sky.addColorStop(1, "#ea580c");
       } else {
         sky.addColorStop(0, "#0284c7"); sky.addColorStop(0.65, "#7dd3fc"); sky.addColorStop(1, "#e0f2fe");
       }
       ctx.fillStyle = sky; ctx.fillRect(0, 0, 960, 235);
 
-      ctx.fillStyle = parkWeather === "sunset" ? "#fed7aa" : "#fef08a";
-      ctx.beginPath(); ctx.arc(820, 72, 34, 0, Math.PI * 2); ctx.fill();
+      // Rising / setting sun
+      const sunX = 140 + sunCycle * 680;
+      const sunY = 175 - Math.sin(sunCycle * Math.PI) * 125;
+      ctx.fillStyle = nightFactor > 0.35 ? "#fb923c" : "#fef08a";
+      ctx.beginPath(); ctx.arc(sunX, sunY, 30, 0, Math.PI * 2); ctx.fill();
 
-      drawBuilding(ctx, 18, 86, 94, 152, "#475569", "#334155");
-      drawBuilding(ctx, 122, 54, 118, 184, "#334155", "#1e293b");
-      drawBuilding(ctx, 252, 138, 158, 102, "#78716c", "#57534e", "АЗЫҚ-ТҮЛІК");
-      drawBuilding(ctx, 550, 140, 162, 100, "#57534e", "#44403c", "КІТАП & КОФЕ");
-      drawBuilding(ctx, 726, 62, 118, 176, "#334155", "#1e293b");
-      drawBuilding(ctx, 854, 96, 92, 142, "#475569", "#334155");
+      // Clouds
+      ctx.fillStyle = "rgba(255,255,255,0.65)";
+      [180, 520, 810].forEach((cx, i) => {
+        const px = ((cx + parkTick * (4 + i)) % 1020) - 40;
+        ctx.beginPath(); ctx.arc(px, 64 + i * 12, 18, 0, Math.PI * 2); ctx.arc(px + 18, 60 + i * 12, 22, 0, Math.PI * 2); ctx.fill();
+      });
+
+      drawBuilding(ctx, 18, 86, 94, 152, "#475569", "#334155", null, nightFactor);
+      drawBuilding(ctx, 122, 54, 118, 184, "#334155", "#1e293b", null, nightFactor);
+      drawBuilding(ctx, 252, 138, 158, 102, "#78716c", "#57534e", "АЗЫҚ-ТҮЛІК", nightFactor);
+      drawBuilding(ctx, 550, 140, 162, 100, "#57534e", "#44403c", "КІТАП & КОФЕ", nightFactor);
+      drawBuilding(ctx, 726, 62, 118, 176, "#334155", "#1e293b", null, nightFactor);
+      drawBuilding(ctx, 854, 96, 92, 142, "#475569", "#334155", null, nightFactor);
 
       const grass = ctx.createLinearGradient(0, 232, 0, 430);
       grass.addColorStop(0, "#15803d"); grass.addColorStop(0.55, "#22c55e"); grass.addColorStop(1, "#166534");
       ctx.fillStyle = grass; ctx.fillRect(0, 232, 960, 198);
 
-      for (let i = 0; i < 65; i++) {
-        const gx = (i * 53) % 960, gy = 246 + ((i * 37) % 165);
-        ctx.strokeStyle = "rgba(187,247,208,0.35)"; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 3, gy - 7); ctx.moveTo(gx, gy); ctx.lineTo(gx + 3, gy - 6); ctx.stroke();
-      }
+      ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.ellipse(480, 342, 315, 70, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#16a34a"; ctx.beginPath(); ctx.ellipse(480, 342, 240, 48, 0, 0, Math.PI * 2); ctx.fill();
 
-      // Round plaza & fountain
-      ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.ellipse(480, 345, 315, 76, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#16a34a"; ctx.beginPath(); ctx.ellipse(480, 345, 240, 52, 0, 0, Math.PI * 2); ctx.fill();
-
-      ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.ellipse(480, 345, 76, 25, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#0ea5e9"; ctx.beginPath(); ctx.ellipse(480, 343, 61, 17, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(468, 314, 24, 28);
+      ctx.fillStyle = "#94a3b8"; ctx.beginPath(); ctx.ellipse(480, 342, 74, 24, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0ea5e9"; ctx.beginPath(); ctx.ellipse(480, 340, 59, 16, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(468, 312, 24, 27);
       for (let s = -2; s <= 2; s++) {
-        const h = 24 + Math.sin(parkTick * 2.4 + s) * 8;
+        const h = 22 + Math.sin(parkTick * 2.4 + s) * 7;
         ctx.strokeStyle = "rgba(240,249,255,0.88)"; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(480 + s * 6, 316); ctx.quadraticCurveTo(480 + s * 16, 316 - h, 480 + s * 24, 340); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(480 + s * 6, 314); ctx.quadraticCurveTo(480 + s * 16, 314 - h, 480 + s * 24, 338); ctx.stroke();
       }
 
-      // Sidewalk (тротуар)
-      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(0, 384, 960, 42);
-      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 384); ctx.lineTo(960, 384); ctx.moveTo(0, 426); ctx.lineTo(960, 426); ctx.stroke();
+      // Sidewalk
+      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(0, 384, 960, 44);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 384); ctx.lineTo(960, 384); ctx.moveTo(0, 428); ctx.lineTo(960, 428); ctx.stroke();
 
-      // Road (көлік жолы)
-      const road = ctx.createLinearGradient(0, 426, 0, 540);
+      // Road
+      const road = ctx.createLinearGradient(0, 428, 0, 540);
       road.addColorStop(0, "#334155"); road.addColorStop(1, "#0f172a");
-      ctx.fillStyle = road; ctx.fillRect(0, 426, 960, 114);
+      ctx.fillStyle = road; ctx.fillRect(0, 428, 960, 112);
       ctx.strokeStyle = "#facc15"; ctx.setLineDash([24, 18]); ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(0, 466); ctx.lineTo(960, 466); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(0, 472); ctx.lineTo(960, 472); ctx.stroke(); ctx.setLineDash([]);
 
-      // Benches & trees
-      [150, 750].forEach(bx => {
-        ctx.fillStyle = "#78350f"; ctx.fillRect(bx, 396, 62, 8); ctx.fillStyle = "#1e293b"; ctx.fillRect(bx + 6, 404, 6, 12); ctx.fillRect(bx + 50, 404, 6, 12);
-      });
-      drawTree(ctx, 84, 380, 1.05); drawTree(ctx, 224, 378, 0.86); drawTree(ctx, 718, 378, 0.9); drawTree(ctx, 876, 380, 1.08);
+      drawBenchAndTrash(ctx, 165, 404, nightFactor);
+      drawBenchAndTrash(ctx, 730, 404, nightFactor);
+      drawTree(ctx, 78, 380, 1.05); drawTree(ctx, 296, 378, 0.84); drawTree(ctx, 668, 378, 0.88); drawTree(ctx, 882, 380, 1.06);
 
-      // Walkers on sidewalk
-      walkers.forEach((w, idx) => {
-        w.x += w.speed * w.dir;
-        if (w.dir > 0 && w.x > 1010) w.x = -50;
-        if (w.dir < 0 && w.x < -50) w.x = 1010;
-        drawPersonFigure(ctx, w.x, w.y + 22, w.shirt, w.pants, parkTick * 2.2 + idx * 1.4, "");
-      });
-
-      // Office agents walking outside on sidewalk
-      if (agentsOutside) {
-        officeWalkers.forEach((a, idx) => {
-          const dx = a.targetX - a.x;
-          if (Math.abs(dx) < 8) a.targetX = 120 + Math.random() * 720;
-          else a.x += Math.sign(dx) * a.speed;
-          drawPersonFigure(ctx, a.x, a.y + 22, a.shirt, "#0f172a", parkTick * 2.5 + idx, a.label);
-        });
-      }
-
-      // Cars on road
-      cars.forEach(c => {
-        c.x += c.speed * c.dir;
-        if (c.dir > 0 && c.x > 1120) c.x = -160;
-        if (c.dir < 0 && c.x < -160) c.x = 1120;
-        drawCar(ctx, c);
-      });
+      citizens.forEach((c, idx) => { updateCitizen(c, idx); drawCitizen(ctx, c, parkTick * 2.4 + idx); });
+      cars.forEach(c => { c.x += c.speed * c.dir; if (c.dir > 0 && c.x > 1120) c.x = -160; if (c.dir < 0 && c.x < -160) c.x = 1120; drawCar(ctx, c, nightFactor); });
 
       parkAnimId = requestAnimationFrame(drawParkScene);
     }
@@ -1070,13 +1083,12 @@
     function pushOfficeFeed(text) {
       const el = document.getElementById("officeFeedText");
       if (!el) return;
-      const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      el.textContent = `[${stamp}] ${text}`;
+      el.textContent = `[${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}] ${text}`;
     }
     function setOfficeCamera(mode, label) {
       const room = document.querySelector(".room-3d");
       if (!room) return;
-      room.classList.remove("focus-board", "focus-coffee", "focus-tv", "focus-desks");
+      room.classList.remove("focus-board", "focus-coffee", "focus-desks");
       if (mode && mode !== "reset") room.classList.add("focus-" + mode);
       document.querySelectorAll(".focus-btn[data-cam]").forEach(b => b.classList.toggle("active", b.dataset.cam === (mode || "reset")));
       pushOfficeFeed(label || "Жалпы камера"); playSoftTabSound();
@@ -1089,31 +1101,21 @@
     function playSoftTabSound() {
       if (!soundEnabled) return;
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+        const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === "suspended") audioCtx.resume();
         const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.type = "sine"; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(680, now + 0.055);
         gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(0.025, now + 0.012); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
         osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.09);
       } catch {}
     }
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById("soundToggleBtn").textContent = "Дыбыс: " + (soundEnabled ? "Қосулы" : "Өшірулі");
-      if (soundEnabled) playSoftTabSound();
-    }
-    function updateClock() {
-      const el = document.getElementById("officeClock");
-      if (el) el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    }
+    function toggleSound() { soundEnabled = !soundEnabled; document.getElementById("soundToggleBtn").textContent = "Дыбыс: " + (soundEnabled ? "Қосулы" : "Өшірулі"); if (soundEnabled) playSoftTabSound(); }
+    function updateClock() { const el = document.getElementById("officeClock"); if (el) el.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
     updateClock(); setInterval(updateClock, 30000);
 
     function cleanOutputText(raw) {
       if (!raw) return "";
-      let t = String(raw).replace(/\r\n/g, "\n");
-      t = t.replace(/```[a-zA-Z]*\n?/g, "").replace(/```/g, "");
+      let t = String(raw).replace(/\r\n/g, "\n").replace(/```[a-zA-Z]*\n?/g, "").replace(/```/g, "");
       t = t.replace(/^\s*#{1,6}\s*/gm, "").replace(/\*\*(.*?)\*\*/g, "$1").replace(/__(.*?)__/g, "$1");
       t = t.replace(/(?<!\*)\*(?!\*)/g, "").replace(/^\s*[-*•]{1,3}\s+/gm, "• ");
       t = t.replace(/^\s*[-=]{3,}\s*$/gm, "").replace(/\s*={2,}\s*/g, " ");
@@ -1144,12 +1146,10 @@
     const SPOTS = {
       desk:   { diar: ["15%","152px","ПК-да талдаймын"], viktor: ["46%","212px","Дизайн құрам"],  olzhas: ["74%","152px","ҚМЖ жазам"] },
       lounge: { diar: ["6%","310px","Кофе құям"],      viktor: ["22%","345px","Дивандамын"],  olzhas: ["31%","340px","Үзіліс"] },
-      board:  { diar: ["36%","108px","Стратегия"],     viktor: ["48%","114px","Талқылау"],    olzhas: ["60%","108px","Критерий"] },
-      studio: { diar: ["68%","335px","Тексерем"],      viktor: ["77%","345px","Слайд макет"], olzhas: ["85%","330px","Түзету"] }
+      board:  { diar: ["36%","108px","Стратегия"],     viktor: ["48%","114px","Талқылау"],    olzhas: ["60%","108px","Критерий"] }
     };
     function setDrinkingState(id, active, drink) {
-      const person = document.getElementById("p-" + id);
-      if (!person) return;
+      const person = document.getElementById("p-" + id); if (!person) return;
       const mug = person.querySelector(".coffee-mug");
       if (mug) mug.style.borderTop = `4px solid ${DRINK_COLORS[drink || agentDrinks[id]] || "#fef3c7"}`;
       person.classList.toggle("drinking", active);
@@ -1178,8 +1178,7 @@
       document.getElementById("coffeeLed").textContent = `${drink.toUpperCase()} +`;
       sendAll("lounge");
       const picker = ["diar", "viktor", "olzhas"][Math.floor(Math.random() * 3)];
-      agentDrinks[picker] = drink;
-      document.getElementById("b-" + picker).textContent = `${drink} алдым`;
+      agentDrinks[picker] = drink; document.getElementById("b-" + picker).textContent = `${drink} алдым`;
       setDrinkingState(picker, true, drink);
       const statusMsg = `${AGENTS[picker].name} ${drink} алды • қалғандары өз кофесін таңдады`;
       document.getElementById("officeStatus").textContent = statusMsg; pushOfficeFeed(statusMsg);
@@ -1196,7 +1195,7 @@
     document.getElementById("modalAssignBtn").onclick = () => { agentSelect.value = modalAgentKey; closeAgentModal(); openTab("tasks"); };
 
     let autoLife = true;
-    const keys = ["diar", "viktor", "olzhas"], zones = ["desk", "lounge", "board", "studio"];
+    const keys = ["diar", "viktor", "olzhas"], zones = ["desk", "lounge", "board"];
     setInterval(() => {
       if (!autoLife) return;
       const k = keys[Math.floor(Math.random() * keys.length)], z = zones[Math.floor(Math.random() * zones.length)];
@@ -1214,7 +1213,6 @@
       const agent = agentSelect.value, title = document.getElementById("taskTitle").value.trim() || selectedType;
       const desc = document.getElementById("taskDesc").value.trim();
       document.getElementById("boardTopic").textContent = title;
-      document.getElementById("tvTopic").textContent = title;
       pushOfficeFeed(`Жаңа тапсырма: «${title}» (${AGENTS[agent].name})`);
       sendAll("board");
 
@@ -1244,15 +1242,10 @@
     };
 
     async function fetchWebImage(query, idx = 0) {
-      try {
-        const res = await fetch(`/api/image?q=${encodeURIComponent(query)}&idx=${idx}`);
-        if (!res.ok) return null;
-        return (await res.json())?.dataUrl || null;
-      } catch { return null; }
+      try { const res = await fetch(`/api/image?q=${encodeURIComponent(query)}&idx=${idx}`); if (!res.ok) return null; return (await res.json())?.dataUrl || null; } catch { return null; }
     }
     function createSlideGraphic(subTopic, body, idx) {
-      const c = document.createElement("canvas"); c.width = 760; c.height = 560;
-      const ctx = c.getContext("2d");
+      const c = document.createElement("canvas"); c.width = 760; c.height = 560; const ctx = c.getContext("2d");
       const palettes = [["#0f2947","#38bdf8","#22d3ee"],["#1e293b","#10b981","#34d399"],["#1c2541","#f59e0b","#fbbf24"],["#162436","#a78bfa","#c4b5fd"]];
       const [bg, accent, soft] = palettes[idx % palettes.length];
       ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
@@ -1260,23 +1253,14 @@
       ctx.fillStyle = "#f8fafc"; ctx.font = "bold 26px Arial"; ctx.fillText(`Слайд ${idx + 1}: Ұғымдар картасы`, 44, 72);
       const pts = body.split("\n").map(s => s.replace(/^•\s*/, "").trim()).filter(Boolean).slice(0, 3);
       (pts.length ? pts : [subTopic, "Талдау", "Қорытынды"]).forEach((lbl, i) => {
-        const y = 135 + i * 125;
-        ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(44, y, c.width - 88, 92);
-        ctx.fillStyle = accent; ctx.fillRect(44, y, 14, 92);
-        ctx.fillStyle = "#f1f5f9"; ctx.font = "19px Arial"; ctx.fillText(lbl.slice(0, 52), 76, y + 54);
+        const y = 135 + i * 125; ctx.fillStyle = "rgba(255,255,255,0.08)"; ctx.fillRect(44, y, c.width - 88, 92);
+        ctx.fillStyle = accent; ctx.fillRect(44, y, 14, 92); ctx.fillStyle = "#f1f5f9"; ctx.font = "19px Arial"; ctx.fillText(lbl.slice(0, 52), 76, y + 54);
       });
       return c.toDataURL("image/png");
     }
     async function fetchUniqueSlideImage(baseTitle, subTopic, body, idx, usedSet) {
-      try {
-        const res = await fetch(`/api/slides-media?topic=${encodeURIComponent(baseTitle)}&subTopic=${encodeURIComponent(subTopic || "")}&idx=${idx}`);
-        if (res.ok) { const d = await res.json(); if (d?.dataUrl && !usedSet.has(d.dataUrl)) { usedSet.add(d.dataUrl); return d.dataUrl; } }
-      } catch {}
-      for (const q of [subTopic, `${baseTitle} ${subTopic}`, baseTitle]) {
-        if (!q) continue;
-        const img = await fetchWebImage(q, idx);
-        if (img && !usedSet.has(img)) { usedSet.add(img); return img; }
-      }
+      try { const res = await fetch(`/api/slides-media?topic=${encodeURIComponent(baseTitle)}&subTopic=${encodeURIComponent(subTopic || "")}&idx=${idx}`); if (res.ok) { const d = await res.json(); if (d?.dataUrl && !usedSet.has(d.dataUrl)) { usedSet.add(d.dataUrl); return d.dataUrl; } } } catch {}
+      for (const q of [subTopic, `${baseTitle} ${subTopic}`, baseTitle]) { if (!q) continue; const img = await fetchWebImage(q, idx); if (img && !usedSet.has(img)) { usedSet.add(img); return img; } }
       return createSlideGraphic(subTopic || baseTitle, body, idx);
     }
     async function downloadPptx(title, text) {
