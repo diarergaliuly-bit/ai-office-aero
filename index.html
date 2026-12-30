@@ -658,13 +658,12 @@
       <div class="modal-head">
         <div>
           <h3 style="font-size:17px;">Терезеден көрініс — Биік қабаттан саябақ</h3>
-          <div class="agent-modal-role" id="windowMoodLabel">Авто-күн циклі • Адамдар дүкен мен кітапханаға кіріп-шығып жүр</div>
+          <div class="agent-modal-role" id="windowMoodLabel">1 күн = 5 мин • Агенттер кеңседе, тұрғындар дүкен/кітапханаға кіріп-шығып жүр</div>
         </div>
         <div class="window-actions">
-          <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="setWindowWeather('auto')">Авто</button>
+          <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="setWindowWeather('auto')">Авто (5 мин)</button>
           <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="setWindowWeather('day')">Күн</button>
           <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="setWindowWeather('sunset')">Кеш</button>
-          <button class="btn btn-dark" style="padding:6px 10px;font-size:11.5px;" onclick="toggleAgentsOutside()">Агентті шығару/қайтару</button>
           <button class="btn btn-dark" onclick="closeWindowModal()">Кеңсеге оралу</button>
         </div>
       </div>
@@ -795,63 +794,62 @@
       } catch (e) { box.innerHTML = oldHtml + `<p style="color:#b91c1c;margin-top:10px;font-size:12px;">AI байланыс қатесі: ${e.message}</p>`; }
     }
 
-    /* High-Quality Canvas Park: Sun Cycle, Shops Entry/Exit, Bags/Books, Benches, Trash Bins */
-    let parkWeather = "auto", sunCycle = 0.25, agentsOutside = true, parkAnimId = null, parkTick = 0;
-    const SHOP_DOORS = { grocery: { x: 330, doorY: 242, item: "bag" }, bookcafe: { x: 630, doorY: 242, item: "book" } };
-    const BENCHES = [{ x: 185, y: 400 }, { x: 755, y: 400 }];
+    /* High-Quality Canvas Park: 1 Day = 5 Min, No Agents Outside, Branch Paths to Shops, 3.5-4.5s Inside */
+    const DAY_DURATION_MS = 5 * 60 * 1000;
+    let parkWeather = "auto", sunCycle = 0.28, lastFrameTime = performance.now(), parkAnimId = null, parkTick = 0;
+    const SHOP_DOORS = {
+      grocery:  { doorX: 330, doorY: 242, sideX: 330, sideY: 406, item: "bag",  name: "Азық-түлік дүкені" },
+      bookcafe: { doorX: 630, doorY: 242, sideX: 630, sideY: 406, item: "book", name: "Кітап & Кофе" }
+    };
+    const BENCHES = [{ x: 185, y: 404 }, { x: 755, y: 404 }];
 
     const cars = [
-      { x: -120, y: 454, speed: 2.35, dir: 1, color: "#ef4444", roof: "#fecaca", kind: "sedan" },
+      { x: -120, y: 454, speed: 2.35, dir: 1,  color: "#ef4444", roof: "#fecaca", kind: "sedan" },
       { x: 1080, y: 494, speed: 2.05, dir: -1, color: "#0ea5e9", roof: "#bae6fd", kind: "suv" },
-      { x: -340, y: 454, speed: 1.85, dir: 1, color: "#f59e0b", roof: "#fef08a", kind: "van" },
+      { x: -340, y: 454, speed: 1.85, dir: 1,  color: "#f59e0b", roof: "#fef08a", kind: "van" },
       { x: 1320, y: 494, speed: 2.55, dir: -1, color: "#10b981", roof: "#a7f3d0", kind: "sedan" }
     ];
 
-    function makeCitizen(x, shirt, pants, roleLabel = "") {
+    function makeCitizen(x, shirt, pants, mode = "pass") {
       return {
-        x, y: 406, shirt, pants, roleLabel,
-        state: "walk", // walk | going_shop | inside_shop | sitting
-        targetX: 100 + Math.random() * 760,
-        shopKey: null, timer: 0, item: null, benchIdx: null
+        x, y: 406, shirt, pants,
+        mode, // "pass" (тек өтіп кетеді) | "shopper" (дүкен/кітапханаға кіріп-шығады)
+        state: "walk", // walk | to_door | inside | from_door | sitting
+        dir: Math.random() < 0.5 ? 1 : -1,
+        targetX: 0, targetY: 406,
+        shopKey: null, timerSec: 0, item: null
       };
     }
     const citizens = [
-      makeCitizen(120, "#6366f1", "#1e293b"),
-      makeCitizen(420, "#ec4899", "#334155"),
-      makeCitizen(720, "#eab308", "#0f172a"),
-      makeCitizen(290, "#0ea5e9", "#0f172a", "Диар"),
-      makeCitizen(540, "#8b5cf6", "#0f172a", "Виктор"),
-      makeCitizen(690, "#10b981", "#0f172a", "Олжас")
+      makeCitizen(120,  "#6366f1", "#1e293b", "pass"),
+      makeCitizen(840,  "#ec4899", "#334155", "pass"),
+      makeCitizen(330,  "#0ea5e9", "#0f172a", "shopper"),
+      makeCitizen(630,  "#8b5cf6", "#0f172a", "shopper"),
+      makeCitizen(470,  "#10b981", "#0f172a", "shopper"),
+      makeCitizen(230,  "#eab308", "#0f172a", "pass")
     ];
 
     function setWindowWeather(mode) {
       parkWeather = mode;
-      if (mode === "day") sunCycle = 0.25;
+      if (mode === "day") sunCycle = 0.28;
       if (mode === "sunset") sunCycle = 0.82;
       updateWindowMoodLabel();
-      pushOfficeFeed("Терезе режимі: " + (mode === "auto" ? "Авто күн циклі" : mode === "sunset" ? "Кеш" : "Күн"));
+      pushOfficeFeed("Терезе режимі: " + (mode === "auto" ? "Авто (1 күн = 5 мин)" : mode === "sunset" ? "Кеш" : "Күн"));
     }
     function updateWindowMoodLabel() {
       const lbl = document.getElementById("windowMoodLabel");
       if (!lbl) return;
       const isNight = sunCycle > 0.72 || sunCycle < 0.08;
-      const modeTxt = parkWeather === "auto" ? (isNight ? "Кеш/Ымырт" : "Күн шығып тұр") : (parkWeather === "sunset" ? "Кешкі шамдар" : "Күндізгі жарық");
-      lbl.textContent = `${modeTxt} • ${agentsOutside ? "Адамдар дүкен/кітапханаға кіріп-шығып жүр" : "Агенттер кеңседе"}`;
-    }
-    function toggleAgentsOutside() {
-      agentsOutside = !agentsOutside;
-      updateWindowMoodLabel();
-      citizens.filter(c => c.roleLabel).forEach(c => {
-        const id = c.roleLabel === "Диар" ? "diar" : c.roleLabel === "Виктор" ? "viktor" : "olzhas";
-        document.getElementById("p-" + id).style.opacity = agentsOutside ? "0.45" : "1";
-        document.getElementById("b-" + id).textContent = agentsOutside ? "Саябақтамын" : "ПК-дамын";
-      });
+      const modeTxt = parkWeather === "auto" ? (isNight ? "Кеш/Ымырт (5 мин цикл)" : "Күндіз (5 мин цикл)") : (parkWeather === "sunset" ? "Кешкі шамдар" : "Күндізгі жарық");
+      const minLeft = ((1 - sunCycle) * 5).toFixed(1);
+      lbl.textContent = `${modeTxt} • Цикл соңына ~${minLeft} мин • Агенттер кеңседе`;
     }
     function openWindowModal() {
+      lastFrameTime = performance.now();
       document.getElementById("windowModalBackdrop").classList.add("open");
-      pushOfficeFeed("Терезеден саябақ, дүкендер мен агенттерді бақылап тұрсыз");
+      pushOfficeFeed("Терезеден бақылау: агенттер кеңседе, тұрғындар дүкен/кітапханаға кіріп-шығып жүр");
       playSoftTabSound();
-      if (!parkAnimId) drawParkScene();
+      if (!parkAnimId) drawParkScene(performance.now());
     }
     function closeWindowModal() {
       document.getElementById("windowModalBackdrop").classList.remove("open");
@@ -877,7 +875,6 @@
         ctx.fillStyle = "#f8fafc"; ctx.font = "bold 9px Arial"; ctx.textAlign = "center";
         ctx.fillText(shopText, x + w / 2, y + h - 34);
         ctx.fillStyle = "#fef3c7"; ctx.fillRect(x + 8, y + h - 28, w - 16, 28);
-        // Door
         ctx.fillStyle = "#334155"; ctx.fillRect(x + w / 2 - 13, y + h - 24, 26, 24);
         ctx.fillStyle = nightFactor > 0.35 ? "#fef08a" : "#bae6fd"; ctx.fillRect(x + w / 2 - 9, y + h - 20, 18, 12);
       }
@@ -894,14 +891,11 @@
     }
 
     function drawBenchAndTrash(ctx, bx, by, nightFactor) {
-      // Bench
       ctx.fillStyle = "#78350f"; ctx.fillRect(bx, by - 12, 66, 8);
       ctx.fillStyle = "#92400e"; ctx.fillRect(bx + 2, by - 22, 62, 6);
       ctx.fillStyle = "#1e293b"; ctx.fillRect(bx + 6, by - 4, 6, 12); ctx.fillRect(bx + 54, by - 4, 6, 12);
-      // Trash bin beside bench
       ctx.fillStyle = "#334155"; ctx.fillRect(bx + 74, by - 18, 14, 22);
       ctx.fillStyle = "#0f172a"; ctx.fillRect(bx + 72, by - 21, 18, 4);
-      // Street lamp
       ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(bx - 14, by + 8); ctx.lineTo(bx - 14, by - 76); ctx.lineTo(bx - 2, by - 76); ctx.stroke();
       ctx.fillStyle = nightFactor > 0.35 ? "#fef08a" : "#e2e8f0";
@@ -914,7 +908,7 @@
     }
 
     function drawCitizen(ctx, c, phase) {
-      if (c.state === "inside_shop") return;
+      if (c.state === "inside") return;
       const isSitting = c.state === "sitting";
       const bob = isSitting ? 0 : Math.abs(Math.sin(phase)) * 2.2;
       const swing = isSitting ? 0 : Math.sin(phase) * 7;
@@ -929,18 +923,15 @@
       ctx.fillStyle = c.shirt; ctx.beginPath(); ctx.roundRect(-8, -36 - bob, 16, 22, 5); ctx.fill();
       ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(0, -43 - bob, 6.5, 0, Math.PI * 2); ctx.fill();
 
-      // Carried grocery bag or book after leaving shop
-      if (c.item === "bag") {
-        ctx.fillStyle = "#f59e0b"; ctx.fillRect(9, -22 - bob, 11, 13);
-        ctx.strokeStyle = "#fef3c7"; ctx.lineWidth = 1.5; ctx.strokeRect(11, -26 - bob, 7, 4);
-      } else if (c.item === "book") {
-        ctx.fillStyle = "#0284c7"; ctx.fillRect(9, -24 - bob, 12, 9);
-        ctx.fillStyle = "#f8fafc"; ctx.fillRect(11, -22 - bob, 8, 5);
-      }
-
-      if (c.roleLabel) {
-        ctx.fillStyle = "rgba(15,23,42,0.85)"; ctx.beginPath(); ctx.roundRect(-24, -64 - bob, 48, 14, 6); ctx.fill();
-        ctx.fillStyle = "#7dd3fc"; ctx.font = "bold 9px Arial"; ctx.textAlign = "center"; ctx.fillText(c.roleLabel, 0, -54 - bob);
+      // Зат тек есіктен шыққаннан кейін ғана қолға бекітіледі (ауадан емес)
+      if (c.state === "from_door" || (c.state === "walk" && c.item)) {
+        if (c.item === "bag") {
+          ctx.fillStyle = "#f59e0b"; ctx.fillRect(9, -21 - bob, 11, 13);
+          ctx.strokeStyle = "#fef3c7"; ctx.lineWidth = 1.5; ctx.strokeRect(11, -25 - bob, 7, 4);
+        } else if (c.item === "book") {
+          ctx.fillStyle = "#0284c7"; ctx.fillRect(9, -23 - bob, 12, 9);
+          ctx.fillStyle = "#f8fafc"; ctx.fillRect(11, -21 - bob, 8, 5);
+        }
       }
       ctx.restore();
     }
@@ -957,53 +948,77 @@
       ctx.restore();
     }
 
-    function updateCitizen(c, idx) {
-      if (c.roleLabel && !agentsOutside) return;
-      if (c.state === "inside_shop") {
-        c.timer--;
-        if (c.timer <= 0) {
-          c.state = "walk";
+    function updateCitizen(c, idx, dtSec) {
+      if (c.state === "inside") {
+        c.timerSec -= dtSec;
+        if (c.timerSec <= 0) {
+          c.state = "from_door";
           c.item = SHOP_DOORS[c.shopKey]?.item || "bag";
-          c.targetX = 120 + Math.random() * 720;
-          pushOfficeFeed(`${c.roleLabel || "Тұрғын"} ${c.shopKey === "grocery" ? "дүкеннен пакетпен" : "кітапханадан кітаппен"} шықты`);
+          pushOfficeFeed(`Тұрғын ${c.shopKey === "grocery" ? "дүкеннен пакетпен" : "кітапханадан кітаппен"} шықты`);
         }
         return;
       }
       if (c.state === "sitting") {
-        c.timer--;
-        if (c.timer <= 0) { c.state = "walk"; c.targetX = 120 + Math.random() * 720; }
+        c.timerSec -= dtSec;
+        if (c.timerSec <= 0) { c.state = "walk"; c.y = 406; c.dir = Math.random() < 0.5 ? 1 : -1; }
         return;
       }
-      const dx = c.targetX - c.x;
-      if (Math.abs(dx) < 8) {
-        if (c.state === "going_shop") {
-          c.state = "inside_shop"; c.timer = 110 + Math.floor(Math.random() * 90);
+      if (c.state === "to_door") {
+        const door = SHOP_DOORS[c.shopKey];
+        const dx = door.doorX - c.x, dy = door.doorY - c.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 6) {
+          c.state = "inside";
+          c.timerSec = 3.5 + Math.random() * 1.2; // 3.5–4.7 сек іште болады
           return;
         }
-        const roll = Math.random();
-        if (roll < 0.38) {
-          c.shopKey = Math.random() < 0.5 ? "grocery" : "bookcafe";
-          c.targetX = SHOP_DOORS[c.shopKey].x; c.state = "going_shop";
-        } else if (roll < 0.65) {
-          const bi = idx % BENCHES.length;
-          c.x = BENCHES[bi].x + 28; c.y = BENCHES[bi].y + 4; c.state = "sitting"; c.timer = 180;
-        } else {
-          c.y = 406; c.targetX = 90 + Math.random() * 780;
+        c.x += (dx / dist) * 1.15;
+        c.y += (dy / dist) * 1.15;
+        return;
+      }
+      if (c.state === "from_door") {
+        const door = SHOP_DOORS[c.shopKey];
+        const dx = door.sideX - c.x, dy = door.sideY - c.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 6) {
+          c.state = "walk"; c.y = 406; c.dir = Math.random() < 0.5 ? 1 : -1;
+          return;
         }
-      } else {
-        c.y = 406;
-        c.x += Math.sign(dx) * (c.roleLabel ? 1.05 : 0.85);
+        c.x += (dx / dist) * 1.05;
+        c.y += (dy / dist) * 1.05;
+        return;
+      }
+
+      // Walk on sidewalk
+      c.x += c.dir * 0.85;
+      if (c.x > 990) { c.x = -30; c.item = null; }
+      if (c.x < -30) { c.x = 990; c.item = null; }
+
+      if (c.mode === "shopper" && !c.item && Math.random() < 0.0035) {
+        c.shopKey = Math.random() < 0.5 ? "grocery" : "bookcafe";
+        if (Math.abs(c.x - SHOP_DOORS[c.shopKey].sideX) < 120) {
+          c.state = "to_door";
+        }
+      } else if (c.mode === "pass" && Math.random() < 0.0015) {
+        const b = BENCHES[idx % BENCHES.length];
+        if (Math.abs(c.x - (b.x + 28)) < 25) {
+          c.x = b.x + 28; c.y = b.y + 4; c.state = "sitting"; c.timerSec = 6 + Math.random() * 5;
+        }
       }
     }
 
-    function drawParkScene() {
+    function drawParkScene(now = performance.now()) {
       const canvas = document.getElementById("parkCanvas");
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
+      const dtMs = Math.min(100, Math.max(0, now - lastFrameTime));
+      const dtSec = dtMs / 1000;
+      lastFrameTime = now;
       parkTick += 0.05;
+
       if (parkWeather === "auto") {
-        sunCycle = (sunCycle + 0.00055) % 1;
-        if (Math.floor(parkTick * 20) % 180 === 0) updateWindowMoodLabel();
+        sunCycle = (sunCycle + dtMs / DAY_DURATION_MS) % 1;
+        if (Math.floor(now / 2000) !== Math.floor((now - dtMs) / 2000)) updateWindowMoodLabel();
       }
       const nightFactor = Math.max(0, Math.sin((sunCycle - 0.55) * Math.PI));
 
@@ -1015,29 +1030,32 @@
       }
       ctx.fillStyle = sky; ctx.fillRect(0, 0, 960, 235);
 
-      // Rising / setting sun
       const sunX = 140 + sunCycle * 680;
       const sunY = 175 - Math.sin(sunCycle * Math.PI) * 125;
       ctx.fillStyle = nightFactor > 0.35 ? "#fb923c" : "#fef08a";
       ctx.beginPath(); ctx.arc(sunX, sunY, 30, 0, Math.PI * 2); ctx.fill();
 
-      // Clouds
       ctx.fillStyle = "rgba(255,255,255,0.65)";
       [180, 520, 810].forEach((cx, i) => {
         const px = ((cx + parkTick * (4 + i)) % 1020) - 40;
         ctx.beginPath(); ctx.arc(px, 64 + i * 12, 18, 0, Math.PI * 2); ctx.arc(px + 18, 60 + i * 12, 22, 0, Math.PI * 2); ctx.fill();
       });
 
-      drawBuilding(ctx, 18, 86, 94, 152, "#475569", "#334155", null, nightFactor);
-      drawBuilding(ctx, 122, 54, 118, 184, "#334155", "#1e293b", null, nightFactor);
+      drawBuilding(ctx, 18,  86,  94,  152, "#475569", "#334155", null, nightFactor);
+      drawBuilding(ctx, 122, 54,  118, 184, "#334155", "#1e293b", null, nightFactor);
       drawBuilding(ctx, 252, 138, 158, 102, "#78716c", "#57534e", "АЗЫҚ-ТҮЛІК", nightFactor);
       drawBuilding(ctx, 550, 140, 162, 100, "#57534e", "#44403c", "КІТАП & КОФЕ", nightFactor);
-      drawBuilding(ctx, 726, 62, 118, 176, "#334155", "#1e293b", null, nightFactor);
-      drawBuilding(ctx, 854, 96, 92, 142, "#475569", "#334155", null, nightFactor);
+      drawBuilding(ctx, 726, 62,  118, 176, "#334155", "#1e293b", null, nightFactor);
+      drawBuilding(ctx, 854, 96,  92,  142, "#475569", "#334155", null, nightFactor);
 
       const grass = ctx.createLinearGradient(0, 232, 0, 430);
       grass.addColorStop(0, "#15803d"); grass.addColorStop(0.55, "#22c55e"); grass.addColorStop(1, "#166534");
       ctx.fillStyle = grass; ctx.fillRect(0, 232, 960, 198);
+
+      // Тармақ жолдар (тротуардан дүкен мен кітапхана есігіне)
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 22; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(330, 406); ctx.lineTo(330, 245); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(630, 406); ctx.lineTo(630, 245); ctx.stroke();
 
       ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.ellipse(480, 342, 315, 70, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#16a34a"; ctx.beginPath(); ctx.ellipse(480, 342, 240, 48, 0, 0, Math.PI * 2); ctx.fill();
@@ -1064,9 +1082,12 @@
 
       drawBenchAndTrash(ctx, 165, 404, nightFactor);
       drawBenchAndTrash(ctx, 730, 404, nightFactor);
-      drawTree(ctx, 78, 380, 1.05); drawTree(ctx, 296, 378, 0.84); drawTree(ctx, 668, 378, 0.88); drawTree(ctx, 882, 380, 1.06);
+      drawTree(ctx, 78,  380, 1.05);
+      drawTree(ctx, 278, 378, 0.82);
+      drawTree(ctx, 680, 378, 0.86);
+      drawTree(ctx, 882, 380, 1.06);
 
-      citizens.forEach((c, idx) => { updateCitizen(c, idx); drawCitizen(ctx, c, parkTick * 2.4 + idx); });
+      citizens.forEach((c, idx) => { updateCitizen(c, idx, dtSec); drawCitizen(ctx, c, parkTick * 2.4 + idx); });
       cars.forEach(c => { c.x += c.speed * c.dir; if (c.dir > 0 && c.x > 1120) c.x = -160; if (c.dir < 0 && c.x < -160) c.x = 1120; drawCar(ctx, c, nightFactor); });
 
       parkAnimId = requestAnimationFrame(drawParkScene);
