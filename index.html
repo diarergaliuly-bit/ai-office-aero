@@ -162,11 +162,21 @@
       padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* 3D AI Office: balanced contrast, warm brown furniture & slate-blue screens */
+    /* 3D AI Office & Camera Focus */
     .office-head {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 10px; flex-wrap: wrap; gap: 10px;
     }
+    .office-toolbar-sub {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .focus-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .focus-btn {
+      padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+      background: var(--card-2); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+    }
+    .focus-btn.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan); }
     .room-3d {
       position: relative; height: 555px; border-radius: 20px; overflow: hidden;
       border: 2px solid #5c6b7d;
@@ -174,6 +184,16 @@
       perspective: 1100px;
       box-shadow: inset 0 0 90px rgba(15, 23, 42, 0.32);
     }
+    .room-stage {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+      width: 100%; height: 100%; position: relative;
+    }
+    .room-3d.focus-board .room-stage { transform: scale(1.24) translateY(58px); }
+    .room-3d.focus-coffee .room-stage { transform: scale(1.28) translate(135px, -85px); }
+    .room-3d.focus-tv .room-stage { transform: scale(1.28) translate(-145px, -85px); }
+    .room-3d.focus-desks .room-stage { transform: scale(1.16) translateY(10px); }
+
     .windows-row {
       position: absolute; left: 130px; right: 230px; top: 18px; height: 92px;
       display: flex; gap: 16px; z-index: 1;
@@ -202,7 +222,7 @@
       background: #233852; border: 2px solid #7dd3fc;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      z-index: 2; color: #f8fafc;
+      z-index: 2; color: #f8fafc; cursor: pointer;
     }
     .board-3d small { font-size: 10px; color: #93c5fd; letter-spacing: 0.09em; }
     .board-3d strong { font-size: 16px; margin-top: 4px; color: #f8fafc; }
@@ -231,7 +251,7 @@
     .coffee-machine-body {
       width: 82px; height: 102px; border-radius: 12px 12px 6px 6px;
       background: linear-gradient(135deg, #475569 0%, #1e293b 75%);
-      border: 1.5px solid #94a3b8; position: relative; padding: 8px;
+      border: 1.5px solid #94a3b8; position: relative; padding: 8px; cursor: pointer;
     }
     .coffee-led {
       width: 100%; height: 15px; border-radius: 4px; background: #0f172a;
@@ -273,7 +293,7 @@
     .studio-3d {
       position: absolute; right: 20px; bottom: 18px; width: 188px; height: 146px;
       background: transparent; border: none; padding: 0; text-align: center; z-index: 4;
-      perspective: 700px;
+      perspective: 700px; cursor: pointer;
     }
     .tv-bezel {
       position: relative; width: 100%; height: 112px; border-radius: 10px; padding: 6px 6px 10px;
@@ -365,6 +385,13 @@
     }
     .person.drinking .coffee-mug { opacity: 1; transform: translateY(0) scale(1); }
 
+    .office-feed {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      background: var(--card-2); border: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); display: flex; gap: 12px; align-items: center;
+    }
+    .office-feed b { color: var(--cyan); white-space: nowrap; }
+
     .agent-modal-backdrop {
       position: fixed; inset: 0; background: rgba(11, 19, 32, 0.75); backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
@@ -417,9 +444,9 @@
     <div class="content">
       <section class="view" id="view-dash">
         <div class="grid-3">
-          <div class="card"><h3>3D ЖИ Офис</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Контрасты теңгерілген кеңсе, қоңыр жиһаз, 3D теледидар, терезе, гүл, кофемашина және жеке ДК-лер.</p></div>
+          <div class="card"><h3>3D ЖИ Офис</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Камера фокусы, қоңыр жиһаз, 3D теледидар, терезе, гүл, кофемашина және жеке ДК-лер.</p></div>
           <div class="card"><h3 id="statCount">0 тапсырма</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Осы сессияда орындалған материалдар.</p></div>
-          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word құжаты және әр слайдқа жеке сурет/схемалы PowerPoint.</p></div>
+          <div class="card"><h3>DOC &amp; PPTX</h3><p style="color:var(--muted);font-size:13px;margin-top:6px;">Word құжаты және әр слайдқа жеке фото/схемалы PowerPoint.</p></div>
         </div>
       </section>
 
@@ -504,74 +531,95 @@
             </div>
           </div>
 
+          <div class="office-toolbar-sub">
+            <div class="focus-bar">
+              <button class="focus-btn active" data-cam="reset" onclick="setOfficeCamera('reset', 'Жалпы 3D көрініс')">Жалпы</button>
+              <button class="focus-btn" data-cam="board" onclick="setOfficeCamera('board', 'Интерактивті тақта фокусы')">Тақта</button>
+              <button class="focus-btn" data-cam="desks" onclick="setOfficeCamera('desks', 'Мамандардың ПК аймағы')">ПК-лар</button>
+              <button class="focus-btn" data-cam="coffee" onclick="setOfficeCamera('coffee', 'Кофе-аймақ фокусы')">Кофе</button>
+              <button class="focus-btn" data-cam="tv" onclick="setOfficeCamera('tv', 'Smart 3D TV фокусы')">3D ТВ</button>
+            </div>
+          </div>
+
           <div class="room-3d">
-            <div class="windows-row"><div class="office-window"></div><div class="office-window"></div></div>
-            <div class="floor-3d"></div>
+            <div class="room-stage">
+              <div class="windows-row"><div class="office-window"></div><div class="office-window"></div></div>
+              <div class="floor-3d"></div>
 
-            <svg class="plant-3d" viewBox="0 0 84 114">
-              <polygon points="24,72 60,72 54,108 30,108" fill="#c2410c" stroke="#fb923c" stroke-width="1.5"/>
-              <path d="M42,74 C24,52 12,34 22,16 C36,28 40,48 42,74 Z" fill="#10b981"/>
-              <path d="M42,74 C60,50 74,36 64,18 C48,30 44,50 42,74 Z" fill="#34d399"/>
-              <path d="M42,74 C36,44 38,24 44,8 C52,26 48,48 42,74 Z" fill="#059669"/>
-            </svg>
+              <svg class="plant-3d" viewBox="0 0 84 114">
+                <polygon points="24,72 60,72 54,108 30,108" fill="#c2410c" stroke="#fb923c" stroke-width="1.5"/>
+                <path d="M42,74 C24,52 12,34 22,16 C36,28 40,48 42,74 Z" fill="#10b981"/>
+                <path d="M42,74 C60,50 74,36 64,18 C48,30 44,50 42,74 Z" fill="#34d399"/>
+                <path d="M42,74 C36,44 38,24 44,8 C52,26 48,48 42,74 Z" fill="#059669"/>
+              </svg>
 
-            <div class="board-3d"><small>ИНТЕРАКТИВТІ ТАҚТА</small><strong id="boardTopic">Жоба талқылауы</strong></div>
-
-            <div class="shelf-3d">
-              <small>КІТАП СӨРЕСІ</small>
-              <div class="shelf-row">
-                <i style="height:40px;background:#38bdf8"></i><i style="height:32px;background:#64748b"></i>
-                <i style="height:46px;background:#818cf8"></i><i style="height:36px;background:#34d399"></i>
-                <i style="height:42px;background:#f59e0b"></i><i style="height:29px;background:#475569"></i>
-                <i style="height:44px;background:#a78bfa"></i><i style="height:34px;background:#2dd4bf"></i>
+              <div class="board-3d" onclick="setOfficeCamera('board', 'Интерактивті тақта фокусы')">
+                <small>ИНТЕРАКТИВТІ ТАҚТА</small><strong id="boardTopic">Жоба талқылауы</strong>
               </div>
-            </div>
 
-            <div class="desk-3d d1"><div class="pc-monitor">PC-1 • AI</div><div class="pc-stand"></div><div class="desk-top"><span>Диар ДК</span><span class="pc-tower"></span></div></div>
-            <div class="desk-3d d2"><div class="pc-monitor">PC-2 • 16:9</div><div class="pc-stand"></div><div class="desk-top"><span>Виктор ДК</span><span class="pc-tower"></span></div></div>
-            <div class="desk-3d d3"><div class="pc-monitor">PC-3 • ҚМЖ</div><div class="pc-stand"></div><div class="desk-top"><span>Олжас ДК</span><span class="pc-tower"></span></div></div>
-
-            <div class="coffee-station">
-              <div class="steam">~ ~ ~</div>
-              <div class="coffee-machine-body"><div class="coffee-led" id="coffeeLed">MIXED</div><div class="coffee-cup"></div></div>
-              <div class="coffee-menu">
-                <button class="coffee-btn" data-coffee="Эспрессо" onclick="brewCoffee('Эспрессо', this)">Эспрессо</button>
-                <button class="coffee-btn" data-coffee="Американо" onclick="brewCoffee('Американо', this)">Американо</button>
-                <button class="coffee-btn" data-coffee="Капучино" onclick="brewCoffee('Капучино', this)">Капучино</button>
-              </div>
-            </div>
-
-            <div class="lounge-3d"><div class="sofa-back">Жұмсақ диван</div><div class="sofa-seat"></div><div class="table-3d">Журнал үстелі</div></div>
-
-            <div class="studio-3d">
-              <div class="tv-bezel">
-                <div class="tv-screen">
-                  <div class="tv-glare"></div>
-                  <span class="tv-label-top">Smart 3D TV</span>
-                  <strong class="tv-title" id="tvTopic">Слайд &amp; Фото</strong>
-                  <span class="tv-sub">4K Студия экраны</span>
+              <div class="shelf-3d">
+                <small>КІТАП СӨРЕСІ</small>
+                <div class="shelf-row">
+                  <i style="height:40px;background:#38bdf8"></i><i style="height:32px;background:#64748b"></i>
+                  <i style="height:46px;background:#818cf8"></i><i style="height:36px;background:#34d399"></i>
+                  <i style="height:42px;background:#f59e0b"></i><i style="height:29px;background:#475569"></i>
+                  <i style="height:44px;background:#a78bfa"></i><i style="height:34px;background:#2dd4bf"></i>
                 </div>
-                <span class="tv-led"></span>
               </div>
-              <div class="tv-neck"></div>
-              <div class="tv-stand-base"></div>
-            </div>
 
-            <div class="person" id="p-diar" style="left:15%;top:152px;" onclick="openAgentModal('diar')">
-              <div class="bubble" id="b-diar">ПК-да талдаймын</div>
-              <svg class="avatar-svg" viewBox="0 0 50 66"><circle cx="25" cy="13" r="8.5" fill="#fde68a"/><rect x="14" y="23" width="22" height="23" rx="6" fill="#0ea5e9"/><line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/><line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/></svg>
-              <div class="coffee-mug"></div><div class="person-tag">Диар</div>
+              <div class="desk-3d d1"><div class="pc-monitor">PC-1 • AI</div><div class="pc-stand"></div><div class="desk-top"><span>Диар ДК</span><span class="pc-tower"></span></div></div>
+              <div class="desk-3d d2"><div class="pc-monitor">PC-2 • 16:9</div><div class="pc-stand"></div><div class="desk-top"><span>Виктор ДК</span><span class="pc-tower"></span></div></div>
+              <div class="desk-3d d3"><div class="pc-monitor">PC-3 • ҚМЖ</div><div class="pc-stand"></div><div class="desk-top"><span>Олжас ДК</span><span class="pc-tower"></span></div></div>
+
+              <div class="coffee-station">
+                <div class="steam">~ ~ ~</div>
+                <div class="coffee-machine-body" onclick="setOfficeCamera('coffee', 'Кофе-аймақ фокусы')">
+                  <div class="coffee-led" id="coffeeLed">MIXED</div><div class="coffee-cup"></div>
+                </div>
+                <div class="coffee-menu">
+                  <button class="coffee-btn" data-coffee="Эспрессо" onclick="brewCoffee('Эспрессо', this)">Эспрессо</button>
+                  <button class="coffee-btn" data-coffee="Американо" onclick="brewCoffee('Американо', this)">Американо</button>
+                  <button class="coffee-btn" data-coffee="Капучино" onclick="brewCoffee('Капучино', this)">Капучино</button>
+                </div>
+              </div>
+
+              <div class="lounge-3d"><div class="sofa-back">Жұмсақ диван</div><div class="sofa-seat"></div><div class="table-3d">Журнал үстелі</div></div>
+
+              <div class="studio-3d" onclick="setOfficeCamera('tv', 'Smart 3D TV фокусы')">
+                <div class="tv-bezel">
+                  <div class="tv-screen">
+                    <div class="tv-glare"></div>
+                    <span class="tv-label-top">Smart 3D TV</span>
+                    <strong class="tv-title" id="tvTopic">Слайд &amp; Фото</strong>
+                    <span class="tv-sub">4K Студия экраны</span>
+                  </div>
+                  <span class="tv-led"></span>
+                </div>
+                <div class="tv-neck"></div>
+                <div class="tv-stand-base"></div>
+              </div>
+
+              <div class="person" id="p-diar" style="left:15%;top:152px;" onclick="openAgentModal('diar')">
+                <div class="bubble" id="b-diar">ПК-да талдаймын</div>
+                <svg class="avatar-svg" viewBox="0 0 50 66"><circle cx="25" cy="13" r="8.5" fill="#fde68a"/><rect x="14" y="23" width="22" height="23" rx="6" fill="#0ea5e9"/><line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/><line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/></svg>
+                <div class="coffee-mug"></div><div class="person-tag">Диар</div>
+              </div>
+              <div class="person" id="p-viktor" style="left:46%;top:212px;" onclick="openAgentModal('viktor')">
+                <div class="bubble" id="b-viktor">Дизайн құрам</div>
+                <svg class="avatar-svg" viewBox="0 0 50 66"><circle cx="25" cy="13" r="8.5" fill="#fbcfe8"/><rect x="14" y="23" width="22" height="23" rx="6" fill="#8b5cf6"/><line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/><line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/></svg>
+                <div class="coffee-mug"></div><div class="person-tag">Виктор</div>
+              </div>
+              <div class="person" id="p-olzhas" style="left:74%;top:152px;" onclick="openAgentModal('olzhas')">
+                <div class="bubble" id="b-olzhas">ҚМЖ жазам</div>
+                <svg class="avatar-svg" viewBox="0 0 50 66"><circle cx="25" cy="13" r="8.5" fill="#bae6fd"/><rect x="14" y="23" width="22" height="23" rx="6" fill="#10b981"/><line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/><line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/></svg>
+                <div class="coffee-mug"></div><div class="person-tag">Олжас</div>
+              </div>
             </div>
-            <div class="person" id="p-viktor" style="left:46%;top:212px;" onclick="openAgentModal('viktor')">
-              <div class="bubble" id="b-viktor">Дизайн құрам</div>
-              <svg class="avatar-svg" viewBox="0 0 50 66"><circle cx="25" cy="13" r="8.5" fill="#fbcfe8"/><rect x="14" y="23" width="22" height="23" rx="6" fill="#8b5cf6"/><line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/><line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/></svg>
-              <div class="coffee-mug"></div><div class="person-tag">Виктор</div>
-            </div>
-            <div class="person" id="p-olzhas" style="left:74%;top:152px;" onclick="openAgentModal('olzhas')">
-              <div class="bubble" id="b-olzhas">ҚМЖ жазам</div>
-              <svg class="avatar-svg" viewBox="0 0 50 66"><circle cx="25" cy="13" r="8.5" fill="#bae6fd"/><rect x="14" y="23" width="22" height="23" rx="6" fill="#10b981"/><line class="leg-l" x1="20" y1="46" x2="18" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/><line class="leg-r" x1="30" y1="46" x2="32" y2="62" stroke="#1e2d40" stroke-width="4" stroke-linecap="round"/></svg>
-              <div class="coffee-mug"></div><div class="person-tag">Олжас</div>
-            </div>
+          </div>
+
+          <div class="office-feed">
+            <b>Оқиғалар лентасы:</b>
+            <span id="officeFeedText">Жүйе дайын — агенттер өз орындарында жұмыс істеп тұр.</span>
           </div>
         </div>
       </section>
@@ -621,6 +669,23 @@
     let selectedType = "ҚМЖ", lastResult = "", modalAgentKey = "diar";
     let soundEnabled = true, audioCtx = null;
     const historyList = [];
+
+    function pushOfficeFeed(text) {
+      const el = document.getElementById("officeFeedText");
+      if (!el) return;
+      const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      el.textContent = `[${stamp}] ${text}`;
+    }
+
+    function setOfficeCamera(mode, label) {
+      const room = document.querySelector(".room-3d");
+      if (!room) return;
+      room.classList.remove("focus-board", "focus-coffee", "focus-tv", "focus-desks");
+      if (mode && mode !== "reset") room.classList.add("focus-" + mode);
+      document.querySelectorAll(".focus-btn").forEach(b => b.classList.toggle("active", b.dataset.cam === (mode || "reset")));
+      pushOfficeFeed(label || "Жалпы камера");
+      playSoftTabSound();
+    }
 
     function pickRandomDrink(agentId) {
       const choices = COFFEE_TYPES.filter(d => d !== agentDrinks[agentId]);
@@ -738,8 +803,13 @@
       Object.keys(set).forEach(k => movePerson(k, set[k], set[k][2], zone));
       if (zone === "lounge") {
         document.getElementById("coffeeLed").textContent = "RANDOM";
-        document.getElementById("officeStatus").textContent =
-          `Диар: ${agentDrinks.diar}, Виктор: ${agentDrinks.viktor}, Олжас: ${agentDrinks.olzhas}`;
+        const msg = `Диар: ${agentDrinks.diar}, Виктор: ${agentDrinks.viktor}, Олжас: ${agentDrinks.olzhas}`;
+        document.getElementById("officeStatus").textContent = msg;
+        pushOfficeFeed("Кофе үзілісі — " + msg);
+      } else if (zone === "board") {
+        setOfficeCamera("board", "Агенттер тақтаға жиналды");
+      } else if (zone === "desk") {
+        setOfficeCamera("desks", "Агенттер ПК алдына оралды");
       }
     }
 
@@ -753,8 +823,9 @@
       const bubble = document.getElementById("b-" + picker);
       if (bubble) bubble.textContent = `${drink} алдым`;
       setDrinkingState(picker, true, drink);
-      document.getElementById("officeStatus").textContent =
-        `${AGENTS[picker].name} ${drink} алды • қалғандары өз кофесін таңдады`;
+      const statusMsg = `${AGENTS[picker].name} ${drink} алды • қалғандары өз кофесін таңдады`;
+      document.getElementById("officeStatus").textContent = statusMsg;
+      pushOfficeFeed(statusMsg);
     }
 
     function openAgentModal(id) {
@@ -776,11 +847,14 @@
       const k = keys[Math.floor(Math.random() * keys.length)];
       const z = zones[Math.floor(Math.random() * zones.length)];
       movePerson(k, SPOTS[z][k], SPOTS[z][k][2], z);
+      pushOfficeFeed(`${AGENTS[k].name} ${z} аймағына өтті`);
     }, 3400);
     function toggleAuto() {
       autoLife = !autoLife;
       document.getElementById("autoBtn").textContent = "Авто-өмір: " + (autoLife ? "Қосулы" : "Өшірулі");
-      document.getElementById("officeStatus").textContent = autoLife ? "Кеңсе режимі • Агентті бассаң, ID карточкасы шығады" : "Авто-өмір тоқтатылды";
+      const msg = autoLife ? "Кеңсе режимі • Агентті бассаң, ID карточкасы шығады" : "Авто-өмір тоқтатылды";
+      document.getElementById("officeStatus").textContent = msg;
+      pushOfficeFeed(msg);
     }
 
     document.getElementById("runBtn").onclick = async () => {
@@ -790,6 +864,7 @@
       document.getElementById("boardTopic").textContent = title;
       const tvTopic = document.getElementById("tvTopic");
       if (tvTopic) tvTopic.textContent = title;
+      pushOfficeFeed(`Жаңа тапсырма: «${title}» (${AGENTS[agent].name})`);
       sendAll("board");
 
       const prompt = [
@@ -811,7 +886,9 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "API қатесі: " + res.status);
         lastResult = cleanOutputText(data.reply || data.text || "");
-        outBox.textContent = lastResult; status.textContent = "Дайын"; sendAll("desk");
+        outBox.textContent = lastResult; status.textContent = "Дайын";
+        sendAll("desk");
+        pushOfficeFeed(`«${title}» дайын болды`);
         historyList.unshift({ time: new Date().toLocaleTimeString(), type: selectedType, title, agent: AGENTS[agent].name });
         document.getElementById("statCount").textContent = historyList.length + " тапсырма";
         document.getElementById("historyBody").innerHTML = historyList.map(h => `<tr><td>${h.time}</td><td>${h.type}</td><td>${h.title}</td><td>${h.agent}</td></tr>`).join("");
@@ -860,6 +937,18 @@
     }
 
     async function fetchUniqueSlideImage(baseTitle, subTopic, body, idx, usedSet) {
+      try {
+        const url = `/api/slides-media?topic=${encodeURIComponent(baseTitle)}&subTopic=${encodeURIComponent(subTopic || "")}&idx=${idx}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.dataUrl && !usedSet.has(data.dataUrl)) {
+            usedSet.add(data.dataUrl);
+            return data.dataUrl;
+          }
+        }
+      } catch {}
+
       const queries = [subTopic, `${baseTitle} ${subTopic}`, baseTitle];
       for (const q of queries) {
         if (!q) continue;
