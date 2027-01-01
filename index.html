@@ -140,7 +140,6 @@
       padding-top: 14px; border-top: 1px solid var(--border);
     }
 
-    /* 3D AI Office & Camera Focus */
     .office-head {
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 10px; flex-wrap: wrap; gap: 10px;
@@ -326,7 +325,6 @@
     }
     .office-feed b { color: var(--cyan); white-space: nowrap; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(7, 13, 24, 0.82); backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; z-index: 120; padding: 18px;
@@ -348,7 +346,6 @@
     }
     .agent-modal-actions { display: flex; gap: 10px; }
 
-    /* Window City & Park Modal (High-floor Canvas view) */
     .window-modal {
       width: 100%; max-width: 900px; background: #1e293b; border: 2px solid #475569;
       border-radius: 18px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
@@ -380,7 +377,6 @@
     }
     .window-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    /* Library Modal (10 books, 200 pages each) */
     .library-modal {
       width: 100%; max-width: 980px; max-height: 90vh; overflow-y: auto;
       background: #132135; border: 1.5px solid var(--cyan); border-radius: 20px; padding: 20px;
@@ -652,7 +648,7 @@
     </div>
   </div>
 
-  <!-- Window City & Park Modal (High-floor Canvas view) -->
+  <!-- Window City & Park Modal -->
   <div class="modal-backdrop" id="windowModalBackdrop" onclick="closeWindowModal()">
     <div class="window-modal" onclick="event.stopPropagation()">
       <div class="modal-head">
@@ -676,7 +672,7 @@
     </div>
   </div>
 
-  <!-- Library Modal (10 Books • 200 Pages each) -->
+  <!-- Library Modal -->
   <div class="modal-backdrop" id="libraryModalBackdrop" onclick="closeLibraryModal()">
     <div class="library-modal" onclick="event.stopPropagation()">
       <div class="modal-head">
@@ -706,7 +702,9 @@
         <div class="reader-page" id="readerPageContent"></div>
       </div>
     </div>
-  </div><script>
+  </div>
+
+  <script>
     const AGENTS = {
       diar: { name: "Диар", role: "Бас стратег және зерттеуші", bio: "Күрделі есептерді, зертханалық жұмыстарды және ғылыми деректерді талдайтын аналитик маман.", goal: "Формулалар, өлшем бірліктер мен дәлелді қорытындылар арқылы ең нақты стратегияны ұсыну.", system: "Сен Диарсың — бас стратег. Нақты, логикалық, қазақ тілінде жаз. #, *, **, ---, ===, $ таңбаларын қолданба." },
       viktor: { name: "Виктор", role: "Презентация және дизайн маманы", bio: "16:9 слайдтардың визуал үйлесімін, схемаларын және интерактивті ойын/квест сценарийлерін құрастырады.", goal: "Оқушы мен тыңдаушыға түсінікті, көрнекі әрі мазмұнды презентация дайындау.", system: "Сен Викторсың — презентация маманы. Әр слайдқа толық әрі нақты тезистер жаз. #, *, **, ---, ===, $ таңбаларын қолданба." },
@@ -794,14 +792,17 @@
       } catch (e) { box.innerHTML = oldHtml + `<p style="color:#b91c1c;margin-top:10px;font-size:12px;">AI байланыс қатесі: ${e.message}</p>`; }
     }
 
-    /* High-Quality Canvas Park: 1 Day = 5 Min, No Agents Outside, Branch Paths to Shops, 3.5-4.5s Inside */
     const DAY_DURATION_MS = 5 * 60 * 1000;
+    const SIDEWALK_Y = 406;
     let parkWeather = "auto", sunCycle = 0.28, lastFrameTime = performance.now(), parkAnimId = null, parkTick = 0;
     const SHOP_DOORS = {
-      grocery:  { doorX: 330, doorY: 242, sideX: 330, sideY: 406, item: "bag",  name: "Азық-түлік дүкені" },
-      bookcafe: { doorX: 630, doorY: 242, sideX: 630, sideY: 406, item: "book", name: "Кітап & Кофе" }
+      grocery:  { doorX: 330, doorY: 245, sideX: 330, sideY: SIDEWALK_Y, item: "bag",  name: "Азық-түлік дүкені" },
+      bookcafe: { doorX: 630, doorY: 245, sideX: 630, sideY: SIDEWALK_Y, item: "book", name: "Кітап & Кофе" }
     };
-    const BENCHES = [{ x: 185, y: 404 }, { x: 755, y: 404 }];
+    const BENCHES = [
+      { x: 165, seatX: 198, y: 404 },
+      { x: 730, seatX: 763, y: 404 }
+    ];
 
     const cars = [
       { x: -120, y: 454, speed: 2.35, dir: 1,  color: "#ef4444", roof: "#fecaca", kind: "sedan" },
@@ -812,11 +813,9 @@
 
     function makeCitizen(x, shirt, pants, mode = "pass") {
       return {
-        x, y: 406, shirt, pants,
-        mode, // "pass" (тек өтіп кетеді) | "shopper" (дүкен/кітапханаға кіріп-шығады)
-        state: "walk", // walk | to_door | inside | from_door | sitting
+        x, y: SIDEWALK_Y, shirt, pants, mode,
+        state: "walk",
         dir: Math.random() < 0.5 ? 1 : -1,
-        targetX: 0, targetY: 406,
         shopKey: null, timerSec: 0, item: null
       };
     }
@@ -847,7 +846,7 @@
     function openWindowModal() {
       lastFrameTime = performance.now();
       document.getElementById("windowModalBackdrop").classList.add("open");
-      pushOfficeFeed("Терезеден бақылау: агенттер кеңседе, тұрғындар дүкен/кітапханаға кіріп-шығып жүр");
+      pushOfficeFeed("Терезеден бақылау: агенттер кеңседе, тұрғындар тротуармен дүкен/кітапханаға кіріп-шығып жүр");
       playSoftTabSound();
       if (!parkAnimId) drawParkScene(performance.now());
     }
@@ -923,8 +922,7 @@
       ctx.fillStyle = c.shirt; ctx.beginPath(); ctx.roundRect(-8, -36 - bob, 16, 22, 5); ctx.fill();
       ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(0, -43 - bob, 6.5, 0, Math.PI * 2); ctx.fill();
 
-      // Зат тек есіктен шыққаннан кейін ғана қолға бекітіледі (ауадан емес)
-      if (c.state === "from_door" || (c.state === "walk" && c.item)) {
+      if (c.state === "from_door_v" || (c.state === "walk" && c.item)) {
         if (c.item === "bag") {
           ctx.fillStyle = "#f59e0b"; ctx.fillRect(9, -21 - bob, 11, 13);
           ctx.strokeStyle = "#fef3c7"; ctx.lineWidth = 1.5; ctx.strokeRect(11, -25 - bob, 7, 4);
@@ -952,7 +950,7 @@
       if (c.state === "inside") {
         c.timerSec -= dtSec;
         if (c.timerSec <= 0) {
-          c.state = "from_door";
+          c.state = "from_door_v";
           c.item = SHOP_DOORS[c.shopKey]?.item || "bag";
           pushOfficeFeed(`Тұрғын ${c.shopKey === "grocery" ? "дүкеннен пакетпен" : "кітапханадан кітаппен"} шықты`);
         }
@@ -960,50 +958,39 @@
       }
       if (c.state === "sitting") {
         c.timerSec -= dtSec;
-        if (c.timerSec <= 0) { c.state = "walk"; c.y = 406; c.dir = Math.random() < 0.5 ? 1 : -1; }
+        if (c.timerSec <= 0) { c.state = "walk"; c.y = SIDEWALK_Y; c.dir = Math.random() < 0.5 ? 1 : -1; }
         return;
       }
-      if (c.state === "to_door") {
+      if (c.state === "to_branch") {
         const door = SHOP_DOORS[c.shopKey];
-        const dx = door.doorX - c.x, dy = door.doorY - c.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 6) {
-          c.state = "inside";
-          c.timerSec = 3.5 + Math.random() * 1.2; // 3.5–4.7 сек іште болады
-          return;
-        }
-        c.x += (dx / dist) * 1.15;
-        c.y += (dy / dist) * 1.15;
+        const dx = door.sideX - c.x;
+        if (Math.abs(dx) < 5) { c.x = door.sideX; c.y = SIDEWALK_Y; c.state = "to_door_v"; return; }
+        c.y = SIDEWALK_Y; c.dir = Math.sign(dx); c.x += c.dir * 0.95; return;
+      }
+      if (c.state === "to_door_v") {
+        const door = SHOP_DOORS[c.shopKey];
+        c.x = door.sideX; c.y -= 1.05;
+        if (c.y <= door.doorY) { c.y = door.doorY; c.state = "inside"; c.timerSec = 3.5 + Math.random() * 1.2; }
         return;
       }
-      if (c.state === "from_door") {
+      if (c.state === "from_door_v") {
         const door = SHOP_DOORS[c.shopKey];
-        const dx = door.sideX - c.x, dy = door.sideY - c.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 6) {
-          c.state = "walk"; c.y = 406; c.dir = Math.random() < 0.5 ? 1 : -1;
-          return;
-        }
-        c.x += (dx / dist) * 1.05;
-        c.y += (dy / dist) * 1.05;
+        c.x = door.sideX; c.y += 1.05;
+        if (c.y >= SIDEWALK_Y) { c.y = SIDEWALK_Y; c.state = "walk"; c.dir = Math.random() < 0.5 ? 1 : -1; }
         return;
       }
 
-      // Walk on sidewalk
+      c.y = SIDEWALK_Y;
       c.x += c.dir * 0.85;
       if (c.x > 990) { c.x = -30; c.item = null; }
       if (c.x < -30) { c.x = 990; c.item = null; }
 
-      if (c.mode === "shopper" && !c.item && Math.random() < 0.0035) {
+      if (c.mode === "shopper" && !c.item && Math.random() < 0.004) {
         c.shopKey = Math.random() < 0.5 ? "grocery" : "bookcafe";
-        if (Math.abs(c.x - SHOP_DOORS[c.shopKey].sideX) < 120) {
-          c.state = "to_door";
-        }
-      } else if (c.mode === "pass" && Math.random() < 0.0015) {
+        if (Math.abs(c.x - SHOP_DOORS[c.shopKey].sideX) < 150) c.state = "to_branch";
+      } else if (c.mode === "pass" && Math.random() < 0.002) {
         const b = BENCHES[idx % BENCHES.length];
-        if (Math.abs(c.x - (b.x + 28)) < 25) {
-          c.x = b.x + 28; c.y = b.y + 4; c.state = "sitting"; c.timerSec = 6 + Math.random() * 5;
-        }
+        if (Math.abs(c.x - b.seatX) < 14) { c.x = b.seatX; c.y = b.y; c.state = "sitting"; c.timerSec = 6 + Math.random() * 5; }
       }
     }
 
@@ -1052,7 +1039,6 @@
       grass.addColorStop(0, "#15803d"); grass.addColorStop(0.55, "#22c55e"); grass.addColorStop(1, "#166534");
       ctx.fillStyle = grass; ctx.fillRect(0, 232, 960, 198);
 
-      // Тармақ жолдар (тротуардан дүкен мен кітапхана есігіне)
       ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 22; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(330, 406); ctx.lineTo(330, 245); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(630, 406); ctx.lineTo(630, 245); ctx.stroke();
@@ -1069,11 +1055,11 @@
         ctx.beginPath(); ctx.moveTo(480 + s * 6, 314); ctx.quadraticCurveTo(480 + s * 16, 314 - h, 480 + s * 24, 338); ctx.stroke();
       }
 
-      // Sidewalk
       ctx.fillStyle = "#e2e8f0"; ctx.fillRect(0, 384, 960, 44);
       ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 384); ctx.lineTo(960, 384); ctx.moveTo(0, 428); ctx.lineTo(960, 428); ctx.stroke();
+      ctx.fillStyle = "#f8fafc";
+      [330, 630].forEach(zx => { for (let i = -2; i <= 2; i++) ctx.fillRect(zx + i * 7 - 2, 388, 4, 36); });
 
-      // Road
       const road = ctx.createLinearGradient(0, 428, 0, 540);
       road.addColorStop(0, "#334155"); road.addColorStop(1, "#0f172a");
       ctx.fillStyle = road; ctx.fillRect(0, 428, 960, 112);
